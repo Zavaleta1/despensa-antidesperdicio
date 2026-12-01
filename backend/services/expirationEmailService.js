@@ -929,3 +929,14 @@ async function ejecutarRevisionCorreos() {
 
   return resumen;
 }
+// ==========================================
+// EXPORTACIONES
+// ==========================================
+
+module.exports = {
+  generarAvisosCorreoUsuario,
+  procesarCorreosUsuario,
+  ejecutarRevisionCorreos,
+  obtenerFechaDiaria,
+  obtenerEnvioDiario,
+};
