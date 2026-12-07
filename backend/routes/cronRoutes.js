@@ -15,8 +15,6 @@ router.get("/correos-diarios", async (req, res) => {
   try {
     const cronSecret = process.env.CRON_SECRET;
 
-    // No permitir acceso si no existe
-    // una clave configurada.
     if (!cronSecret) {
       console.error(
         "CRON_SECRET no está configurado"
@@ -39,8 +37,33 @@ router.get("/correos-diarios", async (req, res) => {
       });
     }
 
-    // Mantener desactivados los envíos
-    // hasta completar la configuración.
+    // ======================================
+    // DIAGNÓSTICO TEMPORAL DE VARIABLES
+    // ======================================
+
+    console.log("Diagnóstico de correo:", {
+      MAIL_PROVIDER: Boolean(
+        process.env.MAIL_PROVIDER?.trim()
+      ),
+      MAIL_USER: Boolean(
+        process.env.MAIL_USER?.trim()
+      ),
+      MAIL_PASSWORD: Boolean(
+        process.env.MAIL_PASSWORD?.trim()
+      ),
+      MAIL_FROM: Boolean(
+        process.env.MAIL_FROM?.trim()
+      ),
+      ENABLE_DAILY_EMAILS:
+        process.env.ENABLE_DAILY_EMAILS === "YES",
+      DAILY_EMAIL_TEST_MODE:
+        process.env.DAILY_EMAIL_TEST_MODE === "YES",
+    });
+
+    // ======================================
+    // CONTROL DE ENVÍOS
+    // ======================================
+
     if (
       process.env.ENABLE_DAILY_EMAILS !== "YES"
     ) {
