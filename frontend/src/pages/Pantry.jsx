@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
 import ProductCard from "../components/ProductCard";
 import ProductForm from "../components/ProductForm";
+import MovementModal from "../components/MovementModal";
 
 import {
   obtenerProductos,
@@ -43,6 +44,12 @@ function Pantry({
 
   const [productoEditando, setProductoEditando] =
     useState(null);
+
+    const [movimientoActivo, setMovimientoActivo] =
+  useState(null);
+
+const [mensajeMovimiento, setMensajeMovimiento] =
+  useState("");
 
   // ==========================================
   // FILTROS
@@ -294,92 +301,90 @@ function Pantry({
   // REGISTRAR CONSUMO O DESPERDICIO
   // ==========================================
 
-  const manejarMovimiento = async (
+  const manejarMovimiento = (producto, tipo) => {
+  const disponible = Number(producto.quantity);
+
+  setMensajeMovimiento("");
+
+  if (
+    !Number.isFinite(disponible) ||
+    disponible <= 0
+  ) {
+    setMensajeMovimiento(
+      "Este producto está agotado."
+    );
+    return;
+  }
+
+  setMovimientoActivo({
     producto,
-    tipo
-  ) => {
-    const disponible = Number(producto.quantity);
+    tipo,
+  });
+};
 
-    if (
-      !Number.isFinite(disponible) ||
-      disponible <= 0
-    ) {
-      alert("Este producto está agotado.");
-      return;
-    }
+const cerrarMovimiento = () => {
+  setMovimientoActivo(null);
+};
 
-    const accion =
-      tipo === "consumed"
-        ? "consumir"
-        : "desperdiciar";
+const confirmarMovimiento = async (cantidad) => {
+  if (!movimientoActivo) {
+    return;
+  }
 
-    const entrada = window.prompt(
-      `¿Qué cantidad deseas ${accion} de "${producto.name}"?\n` +
-      `Disponible: ${disponible} ${producto.unit}`,
-      String(disponible)
+  const { producto, tipo } = movimientoActivo;
+
+  try {
+    await registrarMovimientoProducto(
+      producto.id,
+      tipo,
+      cantidad,
+      token
+    );
+  } catch (error) {
+    console.error(
+      "Error al registrar movimiento:",
+      error
     );
 
-    if (entrada === null) {
+    if (error.status === 401) {
+      cerrarMovimiento();
+      onLogout();
       return;
     }
 
-    const cantidad = Number(entrada.trim());
+    throw error;
+  }
 
-    if (
-      !entrada.trim() ||
-      !Number.isFinite(cantidad) ||
-      cantidad <= 0 ||
-      cantidad > disponible
-    ) {
-      alert(
-        "Introduce una cantidad válida que no supere la disponible."
-      );
-      return;
-    }
+  cerrarMovimiento();
 
-    const confirmar = window.confirm(
-      `¿Confirmas ${accion} ${cantidad} ${producto.unit} de "${producto.name}"?`
+  setMensajeMovimiento(
+    tipo === "consumed"
+      ? "Consumo registrado correctamente."
+      : "Desperdicio registrado correctamente."
+  );
+
+  try {
+    await sincronizarDespensa();
+  } catch (error) {
+    console.error(
+      "Error al sincronizar despensa:",
+      error
     );
 
-    if (!confirmar) {
+    if (error.status === 401) {
+      onLogout();
       return;
     }
 
-    try {
-      await registrarMovimientoProducto(
-        producto.id,
-        tipo,
-        cantidad,
-        token
-      );
+    setMensajeMovimiento(
+      "El movimiento fue registrado, pero no se pudo actualizar la vista. Recarga la página antes de registrar otro movimiento."
+    );
 
-      await sincronizarDespensa();
-
-      alert(
-        tipo === "consumed"
-          ? "✅ Consumo registrado correctamente"
-          : "✅ Desperdicio registrado correctamente"
-      );
-    } catch (error) {
-      console.error(
-        "Error al registrar movimiento:",
-        error
-      );
-
-      if (error.status === 401) {
-        onLogout();
-        return;
-      }
-
-      alert(
-        "❌ " +
-        (
-          error.message ||
-          "No se pudo registrar el movimiento"
-        )
-      );
-    }
-  };
+    setError(
+      "Recarga la página para actualizar tu inventario."
+    );
+  }
+};
 
   // ==========================================
   // UBICACIONES DISPONIBLES
@@ -582,9 +587,10 @@ function Pantry({
           </h1>
 
           <p>
-            Organiza tus alimentos, revisa
-            qué debes consumir primero y
-            reduce el desperdicio en casa.
+            Registra y organiza tus alimentos, consulta sus
+            cantidades y fechas de caducidad, y registra
+            su consumo o desperdicio para mantener
+            actualizado tu inventario.
           </p>
         </div>
 
@@ -627,7 +633,7 @@ function Pantry({
           <div>
             <span>Productos</span>
             <strong>{productos.length}</strong>
-            <small>registrados</small>
+            <small>alimentos registrados</small>
           </div>
         </article>
 
@@ -675,7 +681,7 @@ function Pantry({
             <strong>
               {categoriasUtilizadas}
             </strong>
-            <small>en uso</small>
+            <small>grupos en uso</small>
           </div>
         </article>
 
@@ -697,7 +703,7 @@ function Pantry({
             <strong>
               {productosUrgentes}
             </strong>
-            <small>consumir primero</small>
+            <small>caducados o críticos</small>
           </div>
         </article>
 
@@ -766,8 +772,10 @@ function Pantry({
             <h2>Inventario</h2>
 
             <p>
-              Encuentra rápidamente lo que
-              tienes disponible.
+              Consulta tus productos ordenados por prioridad
+              de caducidad. Usa el buscador y los filtros
+              de categoría, ubicación y semáforo para
+              encontrar los alimentos que necesitas.
             </p>
           </div>
 
@@ -945,6 +953,16 @@ function Pantry({
             </select>
           </div>
         </div>
+
+        <details className="inventory-help">
+          <summary>¿Cómo administrar tus alimentos?</summary>
+          <p>Busca por nombre o combina los filtros para localizar productos.</p>
+          <p>El semáforo distingue productos caducados, críticos, próximos a caducar, en atención, vigentes y agotados. No consumas alimentos caducados.</p>
+          <p><strong>Consumir:</strong> registra la cantidad aprovechada.</p>
+          <p><strong>Desperdiciar:</strong> registra la cantidad que no aprovechaste.</p>
+          <p><strong>Editar:</strong> actualiza los datos del producto.</p>
+          <p><strong>Eliminar:</strong> retira el registro del inventario sin contabilizarlo como desperdicio.</p>
+        </details>
 
         {/* ====================================
             INFORMACIÓN DE RESULTADOS
@@ -1158,7 +1176,48 @@ function Pantry({
               )}
             </div>
           )}
-      </section>
+           </section>
+
+      {/* VENTANA DE CONSUMO Y DESPERDICIO */}
+
+      {movimientoActivo && (
+        <MovementModal
+          producto={movimientoActivo.producto}
+          tipo={movimientoActivo.tipo}
+          onCerrar={cerrarMovimiento}
+          onConfirmar={confirmarMovimiento}
+        />
+      )}
+
+      {/* MENSAJE DEL MOVIMIENTO */}
+
+      {mensajeMovimiento && (
+        <div
+          className="movement-toast"
+          role="status"
+        >
+          <div className="movement-toast-icon">
+            ℹ️
+          </div>
+
+          <div>
+            <strong>Mi despensa</strong>
+
+            <p>{mensajeMovimiento}</p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              setMensajeMovimiento("")
+            }
+            aria-label="Cerrar mensaje"
+          >
+            ×
+          </button>
+        </div>
+      )}
+
     </AppLayout>
   );
 }

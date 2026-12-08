@@ -1,12 +1,4 @@
-/* =========================================================
-   MI DESPENSA
-   Despensa Antidesperdicio
-========================================================= */
-
-
-/* =========================================================
-   VARIABLES
-========================================================= */
+/* Mi despensa — estilos consolidados; orden de cascada conservado. */
 
 :root {
   --pantry-green-950: #173d2d;
@@ -15,44 +7,27 @@
   --pantry-green-700: #2f7a50;
   --pantry-green-600: #3c915f;
   --pantry-green-500: #54a971;
-
   --pantry-green-100: #dff1e5;
   --pantry-green-50: #f0f8f2;
-
   --pantry-text: #23352b;
   --pantry-text-soft: #5f7066;
   --pantry-muted: #89968e;
-
   --pantry-border: #e1e9e3;
   --pantry-background: #f6f9f6;
   --pantry-white: #ffffff;
-
   --pantry-red: #d95656;
   --pantry-red-soft: #fff1f1;
-
   --pantry-orange: #e88b3d;
   --pantry-orange-soft: #fff5e9;
-
   --pantry-yellow: #d5a629;
   --pantry-yellow-soft: #fff9e7;
-
   --pantry-success: #3d9360;
   --pantry-success-soft: #edf8f0;
-
   --pantry-gray: #6f7b74;
   --pantry-gray-soft: #f1f3f2;
-
-  --pantry-shadow:
-    0 12px 32px rgba(32, 71, 44, 0.07);
-
-  --pantry-shadow-hover:
-    0 18px 42px rgba(32, 71, 44, 0.12);
+  --pantry-shadow: 0 12px 32px rgba(32, 71, 44, 0.07);
+  --pantry-shadow-hover: 0 18px 42px rgba(32, 71, 44, 0.12);
 }
-
-
-/* =========================================================
-   ELEMENTOS GENERALES
-========================================================= */
 
 .pantry-heading *,
 .pantry-summary *,
@@ -72,114 +47,64 @@
   font-family: inherit;
 }
 
-
-/* =========================================================
-   ENCABEZADO
-========================================================= */
-
 .pantry-heading {
   position: relative;
-
   min-height: 190px;
-
   margin-bottom: 24px;
   padding: 34px 38px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 35px;
-
   overflow: hidden;
-
   border: 1px solid rgba(46, 119, 77, 0.1);
   border-radius: 22px;
-
-  background:
-    radial-gradient(
-      circle at 85% 20%,
-      rgba(112, 190, 133, 0.22),
-      transparent 27%
-    ),
-    radial-gradient(
-      circle at 72% 110%,
-      rgba(68, 143, 91, 0.15),
-      transparent 32%
-    ),
-    linear-gradient(
-      135deg,
-      #f4faf5 0%,
-      #edf7ef 55%,
-      #e6f3e9 100%
-    );
-
-  box-shadow:
-    0 10px 30px rgba(40, 92, 56, 0.05);
+  background: radial-gradient( circle at 85% 20%, rgba(112, 190, 133, 0.22), transparent 27% ), radial-gradient( circle at 72% 110%, rgba(68, 143, 91, 0.15), transparent 32% ), linear-gradient( 135deg, #f4faf5 0%, #edf7ef 55%, #e6f3e9 100% );
+  box-shadow: 0 10px 30px rgba(40, 92, 56, 0.05);
 }
 
 .pantry-heading::before {
   content: "";
-
   position: absolute;
-
   top: -80px;
   right: -40px;
-
   width: 240px;
   height: 240px;
-
   border: 1px solid rgba(62, 139, 85, 0.08);
   border-radius: 50%;
 }
 
 .pantry-heading::after {
   content: "";
-
   position: absolute;
-
   right: 100px;
   bottom: -120px;
-
   width: 220px;
   height: 220px;
-
   border-radius: 50%;
-
-  background:
-    rgba(78, 157, 101, 0.05);
+  background: rgba(78, 157, 101, 0.05);
 }
 
 .pantry-heading-content {
   position: relative;
   z-index: 2;
-
   max-width: 670px;
 }
 
 .pantry-eyebrow {
   display: block;
-
   margin-bottom: 8px;
-
   color: var(--pantry-green-600);
-
   font-size: 9px;
   font-weight: 800;
-
   letter-spacing: 1.7px;
 }
 
 .pantry-heading h1 {
   margin: 0 0 11px;
-
   color: var(--pantry-text);
-
-  font-size: clamp(27px, 3vw, 38px);
   font-weight: 760;
-
   line-height: 1.1;
-
   letter-spacing: -1px;
 }
 
@@ -189,68 +114,32 @@
 
 .pantry-heading p {
   max-width: 590px;
-
   margin: 0;
-
-  color: #718078;
-
-  font-size: 13px;
   line-height: 1.7;
 }
-
-
-/* =========================================================
-   BOTÓN AGREGAR
-========================================================= */
 
 .pantry-add-button {
   position: relative;
   z-index: 3;
-
-  min-height: 47px;
-
   padding: 0 19px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 9px;
-
   flex-shrink: 0;
-
   border: none;
   border-radius: 12px;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--pantry-green-700),
-      var(--pantry-green-600)
-    );
-
+  background: linear-gradient( 135deg, var(--pantry-green-700), var(--pantry-green-600) );
   color: #ffffff;
-
   cursor: pointer;
-
-  font-size: 12px;
   font-weight: 750;
-
-  box-shadow:
-    0 8px 20px rgba(46, 125, 78, 0.2);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
+  box-shadow: 0 8px 20px rgba(46, 125, 78, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .pantry-add-button:hover {
   transform: translateY(-2px);
-
-  box-shadow:
-    0 12px 26px rgba(46, 125, 78, 0.25);
-
+  box-shadow: 0 12px 26px rgba(46, 125, 78, 0.25);
   filter: brightness(1.02);
 }
 
@@ -261,103 +150,62 @@
 .pantry-add-button svg {
   width: 18px;
   height: 18px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 2;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-
-/* =========================================================
-   RESUMEN
-========================================================= */
-
 .pantry-summary {
   margin-bottom: 24px;
-
   display: grid;
-
-  grid-template-columns:
-    repeat(4, minmax(0, 1fr));
-
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
 .pantry-summary-card {
   position: relative;
-
   min-width: 0;
-  min-height: 104px;
-
   padding: 18px;
-
   display: flex;
   align-items: center;
-
   gap: 14px;
-
   overflow: hidden;
-
   border: 1px solid var(--pantry-border);
   border-radius: 17px;
-
   background: #ffffff;
-
-  box-shadow:
-    0 5px 18px rgba(37, 71, 46, 0.035);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  box-shadow: 0 5px 18px rgba(37, 71, 46, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .pantry-summary-card:hover {
   transform: translateY(-2px);
-
   border-color: #d5e2d8;
-
-  box-shadow:
-    0 10px 26px rgba(37, 71, 46, 0.07);
+  box-shadow: 0 10px 26px rgba(37, 71, 46, 0.07);
 }
 
 .pantry-summary-card.urgent {
   border-color: #f0d3d3;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #fffafa
-    );
+  background: linear-gradient( 145deg, #ffffff, #fffafa );
 }
 
 .summary-card-icon {
   width: 46px;
   height: 46px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border-radius: 13px;
 }
 
 .summary-card-icon svg {
   width: 21px;
   height: 21px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -375,7 +223,6 @@
 .summary-card-icon.urgent {
   background: var(--pantry-red-soft);
   color: var(--pantry-red);
-
   font-size: 20px;
   font-weight: 800;
 }
@@ -391,46 +238,22 @@
 
 .pantry-summary-card span:not(.summary-card-icon span) {
   display: block;
-
   margin-bottom: 1px;
-
-  color: #7c8a82;
-
-  font-size: 9px;
   font-weight: 700;
-
   letter-spacing: 0.2px;
 }
 
 .pantry-summary-card strong {
   display: inline-block;
-
   margin-right: 5px;
-
   color: #28392f;
-
-  font-size: 24px;
   font-weight: 780;
-
   line-height: 1.1;
 }
 
-.pantry-summary-card small {
-  color: #9aa49e;
-
-  font-size: 9px;
-}
-
-
-/* =========================================================
-   PANEL DEL FORMULARIO
-========================================================= */
-
 .pantry-form-panel {
   margin-bottom: 24px;
-
-  animation:
-    pantryPanelEnter 0.3s ease;
+  animation: pantryPanelEnter 0.3s ease;
 }
 
 @keyframes pantryPanelEnter {
@@ -445,65 +268,41 @@
   }
 }
 
-
-/* =========================================================
-   FORMULARIO
-========================================================= */
-
 .product-form-container {
   padding: 28px;
-
   border: 1px solid #dce7df;
   border-radius: 20px;
-
   background: #ffffff;
-
   box-shadow: var(--pantry-shadow);
 }
 
 .product-form-header {
   margin-bottom: 27px;
   padding-bottom: 22px;
-
   display: flex;
   align-items: flex-start;
-
   gap: 14px;
-
   border-bottom: 1px solid #edf1ee;
 }
 
 .product-form-header-icon {
   width: 45px;
   height: 45px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border-radius: 13px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #eaf6ed,
-      #dff0e4
-    );
-
+  background: linear-gradient( 145deg, #eaf6ed, #dff0e4 );
   color: var(--pantry-green-700);
 }
 
 .product-form-header-icon svg {
   width: 21px;
   height: 21px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.9;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -514,48 +313,27 @@
 
 .product-form-title > span {
   display: block;
-
   margin-bottom: 4px;
-
   color: var(--pantry-green-600);
-
-  font-size: 8px;
   font-weight: 800;
-
   letter-spacing: 1.3px;
 }
 
 .product-form-title h2 {
   margin: 0 0 5px;
-
   color: var(--pantry-text);
-
-  font-size: 19px;
   font-weight: 750;
-
   letter-spacing: -0.3px;
 }
 
 .product-form-title p {
   margin: 0;
-
-  color: var(--pantry-muted);
-
-  font-size: 11px;
   line-height: 1.5;
 }
 
-
-/* =========================================================
-   GRID DEL FORMULARIO
-========================================================= */
-
 .product-form-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 19px 20px;
 }
 
@@ -569,14 +347,10 @@
 
 .form-field label {
   margin-bottom: 7px;
-
   display: flex;
   align-items: center;
-
   gap: 4px;
-
   color: #45564c;
-
   font-size: 10px;
   font-weight: 750;
 }
@@ -587,9 +361,7 @@
 
 .optional-label {
   margin-left: auto;
-
   color: #a0aaa4;
-
   font-size: 8px;
   font-weight: 600;
 }
@@ -600,35 +372,25 @@
 
 .form-control-icon {
   position: absolute;
-
   top: 50%;
   left: 13px;
-
   z-index: 2;
-
   width: 18px;
   height: 18px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   color: #829087;
-
   pointer-events: none;
-
   transform: translateY(-50%);
 }
 
 .form-control-icon svg {
   width: 16px;
   height: 16px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -637,32 +399,19 @@
 .form-field select,
 .form-field textarea {
   width: 100%;
-
   border: 1px solid #dde6df;
   border-radius: 11px;
-
   outline: none;
-
   background: #fbfcfb;
   color: #34443a;
-
   font-size: 11px;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-field input,
 .form-field select {
   height: 45px;
-
-  padding:
-    0
-    38px
-    0
-    41px;
+  padding: 0 38px 0 41px;
 }
 
 .form-field select {
@@ -671,15 +420,8 @@
 
 .form-field textarea {
   min-height: 100px;
-
-  padding:
-    13px
-    14px
-    13px
-    41px;
-
+  padding: 13px 14px 13px 41px;
   resize: vertical;
-
   line-height: 1.5;
 }
 
@@ -693,11 +435,8 @@
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: #71aa82;
-
   background: #ffffff;
-
-  box-shadow:
-    0 0 0 3px rgba(71, 145, 93, 0.09);
+  box-shadow: 0 0 0 3px rgba(71, 145, 93, 0.09);
 }
 
 .form-field input::placeholder,
@@ -707,60 +446,37 @@
 
 .textarea-wrapper .textarea-icon {
   top: 15px;
-
   transform: none;
 }
 
 .form-field-footer {
   margin-top: 5px;
-
   display: flex;
   justify-content: space-between;
-
   gap: 15px;
-
   color: #9aa49e;
-
   font-size: 8px;
 }
-
-
-/* =========================================================
-   AYUDA DEL SEMÁFORO EN FORMULARIO
-========================================================= */
 
 .product-form-semaphore-help {
   margin-top: 22px;
   padding: 14px 16px;
-
   display: flex;
   align-items: center;
-
   gap: 12px;
-
   border: 1px solid #dce9df;
   border-radius: 12px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #f7fbf8,
-      #f2f8f4
-    );
+  background: linear-gradient( 135deg, #f7fbf8, #f2f8f4 );
 }
 
 .semaphore-help-icon {
   width: 34px;
   height: 34px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border-radius: 9px;
-
   background: #e5f2e8;
   color: #46855a;
 }
@@ -768,12 +484,9 @@
 .semaphore-help-icon svg {
   width: 17px;
   height: 17px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -785,127 +498,80 @@
 
 .product-form-semaphore-help strong {
   display: block;
-
   margin-bottom: 2px;
-
   color: #42564a;
-
-  font-size: 10px;
 }
 
 .product-form-semaphore-help p {
   margin: 0;
-
-  color: #839087;
-
-  font-size: 9px;
   line-height: 1.5;
 }
 
 .semaphore-mini {
   display: flex;
   align-items: center;
-
   gap: 4px;
-
-  font-size: 12px;
 }
-
-
-/* =========================================================
-   BOTONES DEL FORMULARIO
-========================================================= */
 
 .form-actions {
   margin-top: 24px;
   padding-top: 20px;
-
   display: flex;
   justify-content: flex-end;
-
   gap: 10px;
-
   border-top: 1px solid #edf1ee;
 }
 
 .primary-button,
 .secondary-button {
   min-height: 43px;
-
   padding: 0 17px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 8px;
-
   border-radius: 10px;
-
   cursor: pointer;
-
   font-size: 10px;
   font-weight: 750;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-button {
   border: none;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--pantry-green-700),
-      var(--pantry-green-600)
-    );
-
+  background: linear-gradient( 135deg, var(--pantry-green-700), var(--pantry-green-600) );
   color: #ffffff;
-
-  box-shadow:
-    0 6px 16px rgba(47, 122, 80, 0.17);
+  box-shadow: 0 6px 16px rgba(47, 122, 80, 0.17);
 }
 
 .primary-button:hover:not(:disabled) {
   transform: translateY(-1px);
-
-  box-shadow:
-    0 9px 20px rgba(47, 122, 80, 0.23);
+  box-shadow: 0 9px 20px rgba(47, 122, 80, 0.23);
 }
 
 .secondary-button {
   border: 1px solid #dce5df;
-
   background: #ffffff;
   color: #65736b;
 }
 
 .secondary-button:hover:not(:disabled) {
   border-color: #cad8ce;
-
   background: #f7faf8;
 }
 
 .primary-button:disabled,
 .secondary-button:disabled {
   cursor: not-allowed;
-
   opacity: 0.6;
 }
 
 .primary-button svg {
   width: 16px;
   height: 16px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 2;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -913,122 +579,70 @@
 .button-spinner {
   width: 14px;
   height: 14px;
-
   border: 2px solid rgba(255, 255, 255, 0.35);
   border-top-color: #ffffff;
   border-radius: 50%;
-
-  animation:
-    pantrySpin 0.7s linear infinite;
+  animation: pantrySpin 0.7s linear infinite;
 }
-
-
-/* =========================================================
-   PANEL DE INVENTARIO
-========================================================= */
 
 .inventory-panel {
   padding: 27px;
-
   border: 1px solid var(--pantry-border);
   border-radius: 20px;
-
   background: #ffffff;
-
-  box-shadow:
-    0 8px 28px rgba(33, 67, 43, 0.045);
+  box-shadow: 0 8px 28px rgba(33, 67, 43, 0.045);
 }
 
 .inventory-panel-header {
   margin-bottom: 22px;
-
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-
   gap: 25px;
 }
 
 .inventory-eyebrow {
   display: block;
-
   margin-bottom: 4px;
-
   color: #6d9a79;
-
   font-size: 8px;
   font-weight: 800;
-
   letter-spacing: 1.4px;
 }
 
 .inventory-panel-header h2 {
   margin: 0 0 4px;
-
   color: var(--pantry-text);
-
-  font-size: 20px;
   font-weight: 750;
-
   letter-spacing: -0.3px;
 }
 
 .inventory-panel-header p {
   margin: 0;
-
-  color: var(--pantry-muted);
-
-  font-size: 10px;
 }
 
 .inventory-count {
   min-width: 72px;
-
   padding: 8px 11px;
-
   display: flex;
   align-items: baseline;
   justify-content: center;
-
   gap: 4px;
-
   border: 1px solid #e0e9e2;
   border-radius: 10px;
-
   background: #f7faf8;
 }
 
 .inventory-count strong {
   color: var(--pantry-green-700);
-
-  font-size: 17px;
 }
-
-.inventory-count span {
-  color: #849088;
-
-  font-size: 8px;
-}
-
-
-/* =========================================================
-   TOOLBAR / FILTROS
-========================================================= */
 
 .inventory-toolbar {
   padding: 14px;
-
   display: grid;
-
-  grid-template-columns:
-    minmax(210px, 1.5fr)
-    repeat(3, minmax(130px, 1fr));
-
-  gap: 10px;
-
+  grid-template-columns: minmax(210px, 1.5fr) repeat(3, minmax(130px, 1fr));
   border: 1px solid #e5ece7;
   border-radius: 14px;
-
   background: #f8faf8;
 }
 
@@ -1038,89 +652,55 @@
 
 .inventory-search > svg {
   position: absolute;
-
   top: 50%;
   left: 12px;
-
   width: 16px;
   height: 16px;
-
   fill: none;
-
   stroke: #839087;
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
-
   transform: translateY(-50%);
 }
 
 .inventory-search input,
 .filter-control select {
   width: 100%;
-  height: 42px;
-
   border: 1px solid #dce5df;
   border-radius: 10px;
-
   outline: none;
-
   background: #ffffff;
   color: #405047;
-
-  font-size: 10px;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .inventory-search input {
-  padding:
-    0
-    37px
-    0
-    37px;
-}
-
-.inventory-search input::placeholder {
-  color: #a0aaa4;
+  padding: 0 37px 0 37px;
 }
 
 .inventory-search input:focus,
 .filter-control select:focus {
   border-color: #7aae89;
-
-  box-shadow:
-    0 0 0 3px rgba(65, 141, 88, 0.08);
+  box-shadow: 0 0 0 3px rgba(65, 141, 88, 0.08);
 }
 
 .search-clear-button {
   position: absolute;
-
   top: 50%;
   right: 9px;
-
   width: 24px;
   height: 24px;
-
   padding: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   border-radius: 50%;
-
   background: #eef3ef;
   color: #76837b;
-
   cursor: pointer;
-
   font-size: 15px;
-
   transform: translateY(-50%);
 }
 
@@ -1130,62 +710,38 @@
 
 .filter-control-label {
   position: absolute;
-
   top: -6px;
   left: 10px;
-
   z-index: 2;
-
   padding: 0 4px;
-
   background: #f8faf8;
-
-  color: #87938c;
-
-  font-size: 7px;
   font-weight: 700;
-
   letter-spacing: 0.2px;
 }
 
 .filter-control select {
   padding: 0 10px;
-
   cursor: pointer;
 }
 
-
-/* =========================================================
-   INFORMACIÓN DE FILTROS
-========================================================= */
-
 .inventory-information {
   min-height: 43px;
-
   padding: 9px 2px 10px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   gap: 15px;
-
   border-bottom: 1px solid #edf1ee;
 }
 
 .inventory-result-text {
   display: flex;
   align-items: center;
-
   gap: 7px;
 }
 
 .inventory-result-text p {
   margin: 0;
-
-  color: #8b968f;
-
-  font-size: 9px;
 }
 
 .inventory-result-text strong {
@@ -1195,130 +751,76 @@
 .filter-active-dot {
   width: 6px;
   height: 6px;
-
   flex-shrink: 0;
-
   border-radius: 50%;
-
   background: var(--pantry-green-500);
-
-  box-shadow:
-    0 0 0 4px rgba(84, 169, 113, 0.1);
+  box-shadow: 0 0 0 4px rgba(84, 169, 113, 0.1);
 }
 
 .clear-filters-button {
-  min-height: 31px;
-
   padding: 0 9px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   gap: 5px;
-
   border: 1px solid #e0e7e2;
   border-radius: 8px;
-
   background: #ffffff;
   color: #718078;
-
   cursor: pointer;
-
-  font-size: 8px;
   font-weight: 700;
 }
 
 .clear-filters-button:hover {
   background: #f7faf8;
-
   border-color: #d2ded5;
 }
 
 .clear-filters-button svg {
   width: 12px;
   height: 12px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-
-/* =========================================================
-   GRID DE PRODUCTOS
-========================================================= */
-
 .products-grid {
   margin-top: 20px;
-
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
-
-/* =========================================================
-   PRODUCT CARD
-========================================================= */
-
 .product-card {
   position: relative;
-
   min-width: 0;
-
   padding: 18px;
-
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
-
   border: 1px solid #e1e8e3;
   border-radius: 17px;
-
   background: #ffffff;
-
-  box-shadow:
-    0 6px 18px rgba(33, 66, 43, 0.045);
-
-  transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease;
+  box-shadow: 0 6px 18px rgba(33, 66, 43, 0.045);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .product-card::before {
   content: "";
-
   position: absolute;
-
   top: 0;
   right: 0;
   left: 0;
-
   height: 3px;
-
   background: #d6ddd8;
 }
 
 .product-card:hover {
   transform: translateY(-3px);
-
   box-shadow: var(--pantry-shadow-hover);
 }
-
-
-/* =========================================================
-   COLORES DEL SEMÁFORO
-========================================================= */
 
 .product-card-caducado::before,
 .product-card-critico::before {
@@ -1358,49 +860,26 @@
   border-color: #cae2d1;
 }
 
-
-/* =========================================================
-   CABECERA DE PRODUCT CARD
-========================================================= */
-
 .product-card-header {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-
   gap: 12px;
 }
 
 .product-identity {
   min-width: 0;
-
   display: flex;
   align-items: center;
-
-  gap: 11px;
 }
 
 .product-main-icon {
-  width: 42px;
-  height: 42px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border: 1px solid #e4ebe6;
   border-radius: 12px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #f7faf8,
-      #eef5f0
-    );
-
-  font-size: 21px;
+  background: linear-gradient( 145deg, #f7faf8, #eef5f0 );
 }
 
 .product-title-area {
@@ -1409,256 +888,142 @@
 
 .product-category-label {
   display: block;
-
   margin-bottom: 2px;
-
-  overflow: hidden;
-
-  color: #929e97;
-
-  font-size: 7px;
   font-weight: 800;
-
   letter-spacing: 0.8px;
-
   text-overflow: ellipsis;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .product-title-area h3 {
-  max-width: 180px;
-
   margin: 0;
-
-  overflow: hidden;
-
   color: #2b3b31;
-
-  font-size: 15px;
   font-weight: 760;
-
   line-height: 1.25;
-
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-
-/* =========================================================
-   BADGE DEL SEMÁFORO
-========================================================= */
-
 .expiration-badge {
-  min-height: 26px;
-
   padding: 0 8px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  gap: 3px;
-
   flex-shrink: 0;
-
   border: 1px solid #e4e8e5;
   border-radius: 20px;
-
   background: #f5f7f6;
   color: #68756d;
-
-  font-size: 7px;
   font-weight: 750;
-
-  white-space: nowrap;
-}
-
-.expiration-dot {
-  font-size: 8px;
 }
 
 .expiration-caducado,
 .expiration-critico {
   border-color: #f0cece;
-
   background: var(--pantry-red-soft);
-  color: #b84d4d;
 }
 
 .expiration-proximo {
   border-color: #f0dcc5;
-
   background: var(--pantry-orange-soft);
-  color: #bd702f;
 }
 
 .expiration-atencion {
   border-color: #eee1ad;
-
   background: var(--pantry-yellow-soft);
-  color: #9b7a1f;
 }
 
 .expiration-vigente {
   border-color: #cee4d4;
-
   background: var(--pantry-success-soft);
   color: #367b51;
 }
 
 .expiration-agotado {
   border-color: #dce1de;
-
   background: var(--pantry-gray-soft);
   color: #656e69;
 }
 
-
-/* =========================================================
-   PANEL DE CADUCIDAD
-========================================================= */
-
 .product-expiration-panel {
   margin-top: 16px;
   padding: 12px;
-
   display: flex;
   align-items: center;
-
   gap: 10px;
-
   border: 1px solid #e8ede9;
   border-radius: 12px;
-
   background: #fafcfb;
 }
 
 .expiration-calendar-icon {
-  width: 34px;
-  height: 34px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border-radius: 9px;
-
   background: #eef5f0;
   color: #66836f;
 }
 
 .expiration-calendar-icon svg {
-  width: 16px;
-  height: 16px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .product-expiration-text {
   min-width: 0;
-
   display: flex;
   flex-direction: column;
 }
 
 .product-expiration-text > span {
   margin-bottom: 1px;
-
-  color: #98a29c;
-
-  font-size: 7px;
   font-weight: 800;
-
   letter-spacing: 0.7px;
 }
 
 .product-expiration-text strong {
-  overflow: hidden;
-
   color: #3c4d43;
-
-  font-size: 11px;
-
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .product-expiration-text small {
   margin-top: 2px;
-
-  color: #929d96;
-
-  font-size: 8px;
 }
-
-
-/* =========================================================
-   DETALLES DEL PRODUCTO
-========================================================= */
 
 .product-details {
   margin-top: 12px;
-
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .product-detail {
   min-width: 0;
-
   padding: 10px;
-
   display: flex;
   align-items: center;
-
-  gap: 8px;
-
   border-radius: 10px;
-
   background: #f8faf8;
 }
 
 .detail-icon {
-  width: 29px;
-  height: 29px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
-
   border-radius: 8px;
-
   background: #ffffff;
   color: #6c8173;
-
-  box-shadow:
-    0 2px 7px rgba(36, 67, 45, 0.04);
+  box-shadow: 0 2px 7px rgba(36, 67, 45, 0.04);
 }
 
 .detail-icon svg {
-  width: 14px;
-  height: 14px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1669,210 +1034,125 @@
 
 .product-detail small {
   display: block;
-
   margin-bottom: 1px;
-
-  color: #9aa49e;
-
-  font-size: 6.5px;
   font-weight: 800;
-
   letter-spacing: 0.5px;
 }
 
 .product-detail strong {
   display: block;
-
-  overflow: hidden;
-
   color: #45564c;
-
-  font-size: 9px;
   font-weight: 700;
-
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-
-
-/* =========================================================
-   NOTAS
-========================================================= */
 
 .product-notes {
   margin-top: 10px;
   padding: 10px;
-
   display: flex;
   align-items: flex-start;
-
   gap: 8px;
-
   border-left: 2px solid #cbdacf;
   border-radius: 0 8px 8px 0;
-
   background: #fafcfb;
 }
 
 .product-notes-icon {
   width: 15px;
   height: 15px;
-
   flex-shrink: 0;
-
   color: #8b9990;
 }
 
 .product-notes-icon svg {
   width: 14px;
   height: 14px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .product-notes p {
   margin: 0;
-
-  overflow: hidden;
-
-  color: #78857d;
-
-  font-size: 8px;
-  line-height: 1.5;
-
-  display: -webkit-box;
-
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
-
-/* =========================================================
-   ACCIONES PRODUCT CARD
-========================================================= */
-
 .product-actions {
   margin-top: auto;
   padding-top: 14px;
-
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
 }
 
 .edit-button,
 .delete-button {
   min-height: 36px;
-
   padding: 0 9px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 6px;
-
   border-radius: 9px;
-
   cursor: pointer;
-
   font-size: 8px;
   font-weight: 750;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .edit-button {
   border: 1px solid #d9e5dc;
-
   background: #f6faf7;
   color: #407654;
 }
 
 .edit-button:hover {
   border-color: #bdd4c4;
-
   background: #edf7f0;
-
   transform: translateY(-1px);
 }
 
 .delete-button {
   border: 1px solid #ecdada;
-
   background: #fffafa;
   color: #bd5c5c;
 }
 
 .delete-button:hover {
   border-color: #e4c1c1;
-
   background: #fff1f1;
-
   transform: translateY(-1px);
 }
 
 .edit-button svg,
 .delete-button svg {
-  width: 13px;
-  height: 13px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.8;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-
-/* =========================================================
-   ESTADOS: CARGA, ERROR, VACÍO
-========================================================= */
-
 .pantry-state {
   min-height: 280px;
-
   padding: 45px 20px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-
   text-align: center;
 }
 
 .pantry-state h3 {
   margin: 13px 0 5px;
-
   color: #3a4a40;
-
-  font-size: 15px;
 }
 
 .pantry-state p {
-  max-width: 360px;
-
   margin: 0;
-
-  color: #8a968f;
-
-  font-size: 10px;
   line-height: 1.6;
 }
 
@@ -1884,16 +1164,12 @@
 .state-icon {
   width: 52px;
   height: 52px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 15px;
-
   background: #eef5f0;
   color: #6a8a74;
-
   font-size: 22px;
   font-weight: 800;
 }
@@ -1901,12 +1177,9 @@
 .state-icon svg {
   width: 23px;
   height: 23px;
-
   fill: none;
-
   stroke: currentColor;
   stroke-width: 1.7;
-
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1919,13 +1192,10 @@
 .pantry-loader {
   width: 34px;
   height: 34px;
-
   border: 3px solid #e2ebe5;
   border-top-color: var(--pantry-green-600);
   border-radius: 50%;
-
-  animation:
-    pantrySpin 0.8s linear infinite;
+  animation: pantrySpin 0.8s linear infinite;
 }
 
 @keyframes pantrySpin {
@@ -1934,49 +1204,29 @@
   }
 }
 
-
-/* =========================================================
-   PANTALLAS GRANDES
-========================================================= */
-
 @media (min-width: 1450px) {
   .products-grid {
-    grid-template-columns:
-      repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
-
-/* =========================================================
-   LAPTOP / TABLET GRANDE
-========================================================= */
 
 @media (max-width: 1200px) {
   .pantry-summary {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .inventory-toolbar {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .products-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-
-/* =========================================================
-   TABLET
-========================================================= */
 
 @media (max-width: 900px) {
   .pantry-heading {
     min-height: 170px;
-
     padding: 28px;
   }
 
@@ -1994,23 +1244,14 @@
   }
 }
 
-
-/* =========================================================
-   CELULAR
-========================================================= */
-
 @media (max-width: 700px) {
   .pantry-heading {
     min-height: auto;
-
     margin-bottom: 16px;
     padding: 23px 20px;
-
     align-items: stretch;
     flex-direction: column;
-
     gap: 21px;
-
     border-radius: 18px;
   }
 
@@ -2021,7 +1262,6 @@
 
   .pantry-heading h1 {
     margin-bottom: 9px;
-
     font-size: 26px;
   }
 
@@ -2031,39 +1271,27 @@
 
   .pantry-add-button {
     width: 100%;
-
     min-height: 46px;
   }
 
-
-  /* RESUMEN */
-
   .pantry-summary {
     margin-bottom: 16px;
-
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
 
   .pantry-summary-card {
     min-height: 90px;
-
     padding: 12px;
-
     align-items: flex-start;
     flex-direction: column;
-
     gap: 8px;
-
     border-radius: 14px;
   }
 
   .summary-card-icon {
     width: 35px;
     height: 35px;
-
     border-radius: 10px;
   }
 
@@ -2076,12 +1304,8 @@
     font-size: 20px;
   }
 
-
-  /* FORMULARIO */
-
   .product-form-container {
     padding: 19px 16px;
-
     border-radius: 17px;
   }
 
@@ -2105,7 +1329,6 @@
 
   .product-form-grid {
     grid-template-columns: 1fr;
-
     gap: 16px;
   }
 
@@ -2116,7 +1339,6 @@
   .form-field input,
   .form-field select {
     height: 48px;
-
     font-size: 12px;
   }
 
@@ -2142,18 +1364,13 @@
     min-height: 46px;
   }
 
-
-  /* INVENTARIO */
-
   .inventory-panel {
     padding: 18px 14px;
-
     border-radius: 17px;
   }
 
   .inventory-panel-header {
     margin-bottom: 17px;
-
     align-items: center;
   }
 
@@ -2163,46 +1380,35 @@
 
   .inventory-toolbar {
     padding: 11px;
-
     grid-template-columns: 1fr;
-
     gap: 11px;
   }
 
   .inventory-search input,
   .filter-control select {
     height: 46px;
-
     font-size: 11px;
   }
 
   .inventory-information {
     align-items: flex-start;
     flex-direction: column;
-
     gap: 8px;
   }
 
-
-  /* PRODUCTOS */
-
   .products-grid {
     margin-top: 16px;
-
     grid-template-columns: 1fr;
-
     gap: 13px;
   }
 
   .product-card {
     padding: 16px;
-
     border-radius: 15px;
   }
 
   .product-title-area h3 {
     max-width: 170px;
-
     font-size: 15px;
   }
 
@@ -2222,15 +1428,9 @@
   .edit-button,
   .delete-button {
     min-height: 40px;
-
     font-size: 9px;
   }
 }
-
-
-/* =========================================================
-   CELULARES PEQUEÑOS
-========================================================= */
 
 @media (max-width: 420px) {
   .pantry-heading {
@@ -2243,13 +1443,11 @@
 
   .pantry-summary-card {
     min-height: 86px;
-
     padding: 11px;
   }
 
   .pantry-summary-card small {
     display: block;
-
     margin-top: 2px;
   }
 
@@ -2267,7 +1465,6 @@
 
   .expiration-badge > span:last-child {
     overflow: hidden;
-
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -2277,11 +1474,6 @@
   }
 }
 
-
-/* =========================================================
-   PANTALLAS MUY PEQUEÑAS
-========================================================= */
-
 @media (max-width: 350px) {
   .pantry-summary {
     grid-template-columns: 1fr;
@@ -2289,7 +1481,6 @@
 
   .pantry-summary-card {
     min-height: auto;
-
     align-items: center;
     flex-direction: row;
   }
@@ -2304,5 +1495,944 @@
 
   .product-details {
     grid-template-columns: 1fr;
+  }
+}
+
+.pantry-heading h1 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.pantry-eyebrow,
+.inventory-eyebrow {
+  font-size: 14px;
+  color: #28734b;
+}
+
+.pantry-heading p {
+  font-size: 17px;
+  color: #52665a;
+}
+
+.pantry-add-button {
+  min-height: 50px;
+  font-size: 16px;
+  padding: 12px 22px;
+}
+
+.pantry-summary-card {
+  min-height: 130px;
+  padding: 22px;
+}
+
+.pantry-summary-card span:not(.summary-card-icon span) {
+  font-size: 16px;
+  color: #405548;
+}
+
+.pantry-summary-card strong {
+  font-size: 32px;
+}
+
+.pantry-summary-card small {
+  display: block;
+  font-size: 14px;
+  color: #52665a;
+  margin-top: 5px;
+}
+
+.inventory-panel-header h2 {
+  font-size: 28px;
+}
+
+.inventory-panel-header p {
+  display: block;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #52665a;
+}
+
+.inventory-count strong {
+  font-size: 24px;
+}
+
+.inventory-count span {
+  font-size: 14px;
+  color: #52665a;
+}
+
+.inventory-toolbar {
+  padding: 20px;
+  gap: 18px;
+}
+
+.inventory-search input,
+.filter-control select {
+  height: 52px;
+  font-size: 16px;
+}
+
+.inventory-search input::placeholder {
+  color: #64756a;
+}
+
+.filter-control-label {
+  top: -10px;
+  font-size: 13px;
+  color: #405548;
+}
+
+.inventory-result-text p {
+  font-size: 15px;
+  color: #52665a;
+}
+
+.clear-filters-button {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 8px 14px;
+}
+
+.inventory-panel .products-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.inventory-panel .product-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 16px;
+}
+
+.inventory-panel .product-card::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 5px;
+  height: 100%;
+}
+
+.inventory-panel .product-card:hover {
+  transform: none;
+}
+
+.product-card-header {
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4ebe6;
+}
+
+.product-identity {
+  gap: 15px;
+}
+
+.product-main-icon {
+  width: 56px;
+  height: 56px;
+  font-size: 28px;
+}
+
+.product-category-label {
+  font-size: 14px;
+  color: #52665a;
+  white-space: normal;
+  overflow: visible;
+}
+
+.product-title-area h3 {
+  max-width: none;
+  font-size: 22px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.expiration-badge {
+  min-height: 36px;
+  max-width: none;
+  padding: 8px 14px;
+  font-size: 14px;
+  gap: 6px;
+  white-space: normal;
+}
+
+.expiration-dot {
+  font-size: 13px;
+}
+
+.expiration-badge > span:last-child {
+  overflow: visible;
+  white-space: normal;
+}
+
+.expiration-caducado,
+.expiration-critico {
+  color: #a52e2e;
+}
+
+.expiration-proximo {
+  color: #945016;
+}
+
+.expiration-atencion {
+  color: #79600b;
+}
+
+.product-expiration-panel {
+  margin: 0;
+  padding: 16px;
+  min-height: 100px;
+}
+
+.expiration-calendar-icon {
+  width: 42px;
+  height: 42px;
+}
+
+.expiration-calendar-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.product-expiration-text > span {
+  font-size: 13px;
+  color: #52665a;
+}
+
+.product-expiration-text strong {
+  font-size: 17px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.product-expiration-text small {
+  margin-top: 5px;
+  font-size: 15px;
+  color: #52665a;
+}
+
+.product-details {
+  margin: 0;
+  gap: 12px;
+  align-self: stretch;
+}
+
+.product-detail {
+  padding: 14px;
+  gap: 12px;
+  min-height: 100px;
+}
+
+.detail-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.detail-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.product-detail small {
+  font-size: 13px;
+  color: #52665a;
+  margin-bottom: 5px;
+}
+
+.product-detail strong {
+  font-size: 16px;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.product-notes {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 15px;
+}
+
+.product-notes p {
+  display: block;
+  font-size: 16px;
+  color: #52665a;
+  line-height: 1.6;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+}
+
+.product-notes-icon,
+.product-notes-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.product-movement-actions,
+.product-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.movement-button,
+.inventory-panel .edit-button,
+.inventory-panel .delete-button {
+  min-height: 48px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.consume-button {
+  background: #eaf6ed;
+  color: #246443;
+  border: 1px solid #badbc4;
+}
+
+.consume-button:hover:not(:disabled) {
+  background: #d8eedf;
+  border-color: #81b894;
+}
+
+.waste-button {
+  background: #fff4e7;
+  color: #96551d;
+  border: 1px solid #efd2af;
+}
+
+.waste-button:hover:not(:disabled) {
+  background: #ffe8ce;
+  border-color: #d9ad7d;
+}
+
+.movement-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.inventory-panel .edit-button {
+  color: #286441;
+}
+
+.inventory-panel .delete-button {
+  color: #a93636;
+}
+
+.edit-button svg,
+.delete-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.product-form-title > span {
+  font-size: 13px;
+}
+
+.product-form-title h2 {
+  font-size: 26px;
+}
+
+.product-form-title p {
+  font-size: 16px;
+  color: #52665a;
+}
+
+.product-form-container .form-field label {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.product-form-container .optional-label {
+  font-size: 13px;
+  color: #52665a;
+}
+
+.product-form-container .form-field input,
+.product-form-container .form-field select,
+.product-form-container .form-field textarea {
+  font-size: 16px;
+}
+
+.product-form-container .form-field input,
+.product-form-container .form-field select {
+  height: 52px;
+}
+
+.product-form-container input::placeholder,
+.product-form-container textarea::placeholder {
+  color: #64756a;
+}
+
+.product-form-container .form-field-footer {
+  font-size: 14px;
+  color: #52665a;
+}
+
+.product-form-semaphore-help strong {
+  font-size: 16px;
+}
+
+.product-form-semaphore-help p {
+  font-size: 15px;
+  color: #52665a;
+}
+
+.semaphore-mini {
+  font-size: 18px;
+}
+
+.product-form-container .primary-button,
+.product-form-container .secondary-button {
+  min-height: 48px;
+  font-size: 16px;
+  padding: 12px 20px;
+}
+
+.pantry-state h3 {
+  font-size: 22px;
+}
+
+.pantry-state p {
+  font-size: 16px;
+  color: #52665a;
+  max-width: 500px;
+}
+
+.inventory-panel button:focus-visible,
+.pantry-heading button:focus-visible,
+.product-form-container button:focus-visible {
+  outline: 3px solid #28734b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1400px) {
+  .inventory-panel .product-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-movement-actions,
+  .product-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .inventory-panel .product-card {
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .pantry-heading h1 {
+    font-size: 28px;
+  }
+
+  .pantry-heading p {
+    font-size: 16px;
+  }
+
+  .pantry-summary-card {
+    padding: 15px;
+  }
+
+  .pantry-summary-card strong {
+    font-size: 28px;
+  }
+
+  .inventory-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .inventory-panel-header h2 {
+    font-size: 25px;
+  }
+
+  .product-card-header {
+    align-items: flex-start;
+  }
+
+  .product-title-area h3 {
+    font-size: 20px;
+  }
+
+  .product-main-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 24px;
+  }
+
+  .product-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-detail {
+    min-height: 75px;
+  }
+
+  .product-movement-actions,
+  .product-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-form-title h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pantry-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-card-header {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inventory-panel *,
+  .pantry-heading *,
+  .pantry-summary *,
+  .pantry-form-panel * {
+    transition: none;
+    animation-duration: 0.01ms;
+  }
+}
+
+.inventory-help {
+  margin: 20px 0;
+  padding: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbdfc5;
+  border-radius: 12px;
+  color: #374151;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.inventory-help summary {
+  color: #166534;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inventory-help summary:focus-visible {
+  outline: 3px solid #86efac;
+  outline-offset: 4px;
+}
+
+.inventory-help p {
+  margin: 12px 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.inventory-help p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .inventory-help {
+    padding: 16px;
+  }
+
+  .inventory-help p {
+    font-size: 15px;
+  }
+}
+
+/* Recomendaciones individuales */
+.product-recommendation {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #dce5df;
+  border-left: 4px solid #89968e;
+  border-radius: 12px;
+  background: #f5f7f6;
+  color: #405047;
+}
+.product-recommendation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  min-height: 24px;
+  font-size: 17px;
+}
+.product-recommendation-content { flex: 1; min-width: 0; }
+.product-recommendation strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+.product-recommendation p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.recommendation-caducado {
+  background: #fff1f1;
+  border-color: #efcccc;
+  border-left-color: #b91c1c;
+  color: #991b1b;
+}
+.recommendation-critico {
+  background: #fff5f5;
+  border-color: #efcccc;
+  border-left-color: #dc2626;
+  color: #a52e2e;
+}
+.recommendation-proximo {
+  background: #fff5e9;
+  border-color: #efd9bf;
+  border-left-color: #e88b3d;
+  color: #945016;
+}
+.recommendation-atencion {
+  background: #fff9e7;
+  border-color: #eadfb8;
+  border-left-color: #d5a629;
+  color: #79600b;
+}
+.recommendation-vigente {
+  background: #edf8f0;
+  border-color: #cae2d1;
+  border-left-color: #3d9360;
+  color: #246443;
+}
+.recommendation-agotado {
+  background: #f1f3f2;
+  border-color: #dce1de;
+  border-left-color: #6f7b74;
+  color: #46534b;
+}
+.recommendation-sin-fecha {
+  background: #f5f7f6;
+  border-color: #dce5df;
+  border-left-color: #89968e;
+  color: #52665a;
+}
+
+.product-notes > div { min-width: 0; flex: 1; }
+.product-notes-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #405548;
+}
+.product-detail small { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .product-recommendation { padding: 14px; gap: 10px; }
+  .product-recommendation strong { font-size: 16px; }
+  .product-recommendation-icon { width: 20px; font-size: 15px; }
+}
+/* =========================================================
+   DISEÑO COMPACTO DE MI DESPENSA
+========================================================= */
+
+/* ENCABEZADO PRINCIPAL */
+
+.pantry-heading {
+  min-height: 130px;
+  padding: 20px 26px;
+  margin-bottom: 16px;
+  gap: 20px;
+}
+
+.pantry-heading-content {
+  max-width: 850px;
+}
+
+.pantry-heading h1 {
+  font-size: clamp(26px, 3vw, 32px);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.pantry-heading p {
+  max-width: 800px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+/* TARJETAS DE ESTADÍSTICAS */
+
+.pantry-summary {
+  margin-bottom: 16px;
+  gap: 14px;
+}
+
+.pantry-summary-card {
+  min-height: 95px;
+  padding: 14px 18px;
+}
+
+.summary-card-icon {
+  width: 38px;
+  height: 38px;
+}
+
+/* PANEL DE INVENTARIO */
+
+.inventory-panel {
+  padding: 20px;
+}
+
+.inventory-panel .products-grid {
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* GUÍA DE USO */
+
+.inventory-help {
+  margin: 14px 0;
+  padding: 12px 16px;
+}
+
+.inventory-help p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+/* TARJETAS DE PRODUCTOS */
+
+.inventory-panel .product-card {
+  padding: 16px;
+  gap: 10px;
+  min-height: unset;
+}
+
+.product-card-header {
+  padding-bottom: 10px;
+  margin-bottom: 0;
+}
+
+.product-identity {
+  gap: 12px;
+}
+
+.product-main-icon {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+
+.product-title-area h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.product-category-label {
+  font-size: 13px;
+}
+
+.expiration-badge {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+/* PANEL DE CADUCIDAD */
+
+.product-expiration-panel {
+  min-height: 70px;
+  padding: 10px 12px;
+  gap: 10px;
+}
+
+.expiration-calendar-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.product-expiration-text {
+  gap: 3px;
+}
+
+.product-expiration-text strong {
+  font-size: 16px;
+}
+
+.product-expiration-text small {
+  font-size: 14px;
+}
+
+/* CANTIDAD Y UBICACIÓN */
+
+.product-details {
+  gap: 10px;
+}
+
+.product-detail {
+  min-height: 70px;
+  padding: 10px;
+  gap: 8px;
+}
+
+.product-detail .detail-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.product-detail small {
+  font-size: 13px;
+}
+
+.product-detail strong {
+  font-size: 16px;
+}
+
+/* NOTAS DEL PRODUCTO */
+
+.product-notes {
+  padding: 10px 12px;
+  gap: 8px;
+  margin: 0;
+}
+
+.product-notes-label {
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.product-notes p {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* RECOMENDACIONES */
+
+.product-recommendation {
+  padding: 10px 12px;
+  gap: 8px;
+  margin: 0;
+}
+
+.product-recommendation-icon {
+  width: 20px;
+  min-height: 20px;
+  font-size: 15px;
+}
+
+.product-recommendation strong {
+  margin-bottom: 3px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.product-recommendation p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* BOTONES DE ACCIONES */
+
+.product-movement-actions,
+.product-actions {
+  gap: 10px;
+  margin-top: 0;
+}
+
+.movement-button,
+.inventory-panel .edit-button,
+.inventory-panel .delete-button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 15px;
+}
+
+/* =========================================================
+   ADAPTACIÓN PARA CELULARES
+========================================================= */
+
+@media (max-width: 700px) {
+  .pantry-heading {
+    min-height: unset;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .pantry-heading h1 {
+    font-size: 26px;
+  }
+
+  .pantry-heading p {
+    font-size: 15px;
+  }
+
+  .pantry-summary-card {
+    min-height: 85px;
+    padding: 12px;
+  }
+
+  .inventory-panel {
+    padding: 14px;
+  }
+
+  .inventory-panel .product-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .product-main-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .product-title-area h3 {
+    font-size: 18px;
+  }
+
+  .product-expiration-panel,
+  .product-detail {
+    min-height: 65px;
+    padding: 10px;
+  }
+
+  .product-recommendation {
+    padding: 10px;
+  }
+
+  .product-recommendation p {
+    font-size: 15px;
+  }
+
+  .movement-button,
+  .inventory-panel .edit-button,
+  .inventory-panel .delete-button {
+    min-height: 44px;
+    font-size: 14px;
   }
 }

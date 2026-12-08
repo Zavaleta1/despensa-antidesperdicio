@@ -351,3 +351,141 @@
     flex-direction: column;
   }
 }
+/* =========================================================
+   MEJORAS DE LEGIBILIDAD Y ACCESIBILIDAD
+========================================================= */
+
+.brand h1 {
+  font-size: 23px;
+}
+
+.brand span {
+  font-size: 15px;
+}
+
+.nav-item {
+  font-size: 17px;
+  min-height: 52px;
+}
+
+.sidebar-footer {
+  font-size: 14px;
+}
+
+.topbar h2 {
+  font-size: 34px;
+}
+
+.topbar p {
+  font-size: 16px;
+  color: #526459;
+}
+
+.add-button,
+.recipe-button {
+  min-height: 48px;
+  padding: 13px 20px;
+  font-size: 16px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 24px;
+  gap: 16px;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.stat-card span {
+  font-size: 16px;
+  color: #526459;
+}
+
+.stat-card strong {
+  font-size: 34px;
+}
+
+.priority-section {
+  padding: 28px;
+}
+
+.section-header h3 {
+  font-size: 24px;
+}
+
+.section-header p {
+  font-size: 16px;
+  color: #526459;
+}
+
+.product-row {
+  padding: 20px 10px;
+}
+
+.product-info strong {
+  font-size: 18px;
+}
+
+.product-info span {
+  font-size: 16px;
+  color: #526459;
+}
+
+.expiration {
+  font-size: 16px;
+}
+
+.tip-card {
+  padding: 24px;
+}
+
+.tip-card h3 {
+  font-size: 20px;
+}
+
+.tip-card p {
+  font-size: 16px;
+  color: #526459;
+  line-height: 1.6;
+}
+
+@media (max-width: 1350px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar h2 {
+    font-size: 24px;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .priority-section {
+    padding: 18px;
+  }
+
+  .product-row {
+    flex-wrap: wrap;
+  }
+
+  .section-header h3 {
+    font-size: 22px;
+  }
+}

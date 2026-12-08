@@ -750,3 +750,101 @@
     padding: 12px;
   }
 }
+
+/* Gráficas: interpretación y estados de caducidad */
+.summary-chart-note {
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.summary-expiration-list {
+  display: grid;
+  gap: 12px;
+  min-height: 300px;
+  align-content: center;
+}
+.summary-expiration-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 5px;
+}
+.summary-expiration-row span { white-space: nowrap; }
+.summary-expiration-track {
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.summary-expiration-fill { height: 100%; border-radius: 999px; }
+.summary-expiration-total { border-top: 1px solid #e5e7eb; padding-top: 10px; }
+/* ==========================================
+   MEJORAS VISUALES DE LAS GRÁFICAS
+========================================== */
+
+.summary-charts {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.summary-chart-card {
+  padding: 28px;
+}
+
+.summary-chart-card h2 {
+  font-size: 24px;
+}
+
+.summary-chart-card p,
+.summary-chart-card small {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.summary-chart-card {
+  font-size: 16px;
+}
+
+.summary-chart-container {
+  height: 360px;
+}
+
+.summary-chart-container .recharts-cartesian-axis-tick-value {
+  font-size: 14px;
+}
+
+.summary-chart-container .recharts-legend-item-text {
+  font-size: 16px;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+  .summary-chart-card {
+    padding: 16px;
+  }
+
+  .summary-chart-card h2 {
+    font-size: 20px;
+  }
+
+  .summary-chart-card p,
+  .summary-chart-card small {
+    font-size: 15px;
+  }
+
+  .summary-chart-container {
+    height: 300px;
+  }
+
+  .summary-chart-container .recharts-cartesian-axis-tick-value {
+    font-size: 12px;
+  }
+}

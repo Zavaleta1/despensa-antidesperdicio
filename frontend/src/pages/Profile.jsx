@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import AppLayout from "../components/layout/AppLayout";
+import PasswordRequirements, { passwordEsValida } from "../components/PasswordRequirements";
 
 import {
   obtenerPerfil,
@@ -19,6 +20,25 @@ const TIPOS_PERMITIDOS = [
   "image/png",
   "image/webp",
 ];
+
+function CampoPassword({ id, etiqueta, valor, onChange, autoComplete, disabled }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="profile-field">
+      <label htmlFor={id}>{etiqueta}</label>
+      <div className="profile-password-row">
+        <input id={id} type={visible ? "text" : "password"}
+          value={valor} onChange={(event) => onChange(event.target.value)}
+          autoComplete={autoComplete} disabled={disabled} required />
+        <button type="button" className="profile-password-toggle"
+          aria-label={`${visible ? "Ocultar" : "Mostrar"} ${etiqueta.toLowerCase()}`}
+          onClick={() => setVisible(!visible)} disabled={disabled}>
+          {visible ? "Ocultar" : "Mostrar"}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function Profile({
   usuario,
@@ -60,9 +80,7 @@ function Profile({
   const [mensajeContrasena, setMensajeContrasena] =
     useState("");
 
-  // ==========================================
   // ESTADOS PARA FOTOGRAFÍA
-  // ==========================================
 
   const [archivoFoto, setArchivoFoto] = useState(null);
   const [vistaPrevia, setVistaPrevia] = useState(null);
@@ -81,9 +99,7 @@ function Profile({
     setImagenConError(false);
   }, [fotoUrl]);
 
-  // ==========================================
   // CARGAR PERFIL
-  // ==========================================
 
   useEffect(() => {
     let activo = true;
@@ -125,9 +141,7 @@ function Profile({
     };
   }, [token, onLogout]);
 
-  // ==========================================
   // LIBERAR VISTA PREVIA
-  // ==========================================
 
   useEffect(() => {
     return () => {
@@ -137,17 +151,18 @@ function Profile({
     };
   }, [vistaPrevia]);
 
-  // ==========================================
   // SELECCIONAR FOTOGRAFÍA
-  // ==========================================
 
   function seleccionarFoto(event) {
     const archivo = event.target.files?.[0];
 
-    if (!archivo) return;
+    if (!archivo || procesandoFoto) return;
 
     setErrorFoto("");
     setMensajeFoto("");
+
+    setArchivoFoto(null);
+    setVistaPrevia(null);
 
     if (!TIPOS_PERMITIDOS.includes(archivo.type)) {
       setErrorFoto(
@@ -171,9 +186,7 @@ function Profile({
     setVistaPrevia(URL.createObjectURL(archivo));
   }
 
-  // ==========================================
   // CANCELAR SELECCIÓN
-  // ==========================================
 
   function cancelarSeleccionFoto() {
     setArchivoFoto(null);
@@ -185,12 +198,10 @@ function Profile({
     }
   }
 
-  // ==========================================
   // GUARDAR FOTOGRAFÍA
-  // ==========================================
 
   async function guardarFoto() {
-    if (!archivoFoto || guardandoFoto) return;
+    if (!archivoFoto || guardandoFoto || eliminandoFoto) return;
 
     try {
       setGuardandoFoto(true);
@@ -239,9 +250,7 @@ function Profile({
     }
   }
 
-  // ==========================================
   // ELIMINAR FOTOGRAFÍA
-  // ==========================================
 
   async function eliminarFoto() {
     if (eliminandoFoto || guardandoFoto) return;
@@ -284,12 +293,11 @@ function Profile({
     }
   }
 
-  // ==========================================
   // ACTUALIZAR NOMBRE
-  // ==========================================
 
   async function guardarNombre(event) {
     event.preventDefault();
+    if (guardandoNombre) return;
 
     const nombreLimpio = nombre.trim();
 
@@ -342,12 +350,11 @@ function Profile({
     }
   }
 
-  // ==========================================
   // CAMBIAR CONTRASEÑA
-  // ==========================================
 
   async function guardarContrasena(event) {
     event.preventDefault();
+    if (guardandoContrasena) return;
 
     setErrorContrasena("");
     setMensajeContrasena("");
@@ -363,13 +370,8 @@ function Profile({
       return;
     }
 
-    if (
-      contrasenaNueva.length < 12 ||
-      contrasenaNueva.length > 72
-    ) {
-      setErrorContrasena(
-        "La nueva contraseña debe tener entre 12 y 72 caracteres."
-      );
+    if (!passwordEsValida(contrasenaNueva)) {
+      setErrorContrasena("La nueva contraseña no cumple los requisitos de seguridad. Revisa las indicaciones.");
       return;
     }
 
@@ -419,9 +421,7 @@ function Profile({
     }
   }
 
-  // ==========================================
   // INICIALES DEL USUARIO
-  // ==========================================
 
   const iniciales = (
     perfil?.name ||
@@ -459,7 +459,7 @@ function Profile({
         </span>
 
         <h1>
-          Tu espacio, <span>tus datos.</span>
+          Administra tu <span>perfil</span>
         </h1>
 
         <p>
@@ -519,8 +519,7 @@ function Profile({
               <h3>Fotografía de perfil</h3>
 
               <p className="profile-photo-note">
-                Selecciona una fotografía JPG, PNG o WEBP
-                de hasta 2 MB.
+                Personaliza la imagen de tu cuenta. Selecciona una fotografía JPG, PNG o WEBP de hasta 2 MB y guarda los cambios.
               </p>
 
               <input
@@ -598,7 +597,7 @@ function Profile({
                 {fotoUrl && !archivoFoto && (
                   <button
                     type="button"
-                    className="profile-button secondary"
+                    className="profile-button danger"
                     onClick={eliminarFoto}
                     disabled={procesandoFoto}
                   >
@@ -619,8 +618,7 @@ function Profile({
             <div className="profile-card-heading">
               <h2>Información personal</h2>
               <p>
-                Actualiza el nombre que aparece
-                en tu cuenta.
+                Actualiza el nombre que aparece en tu cuenta y consulta tu correo registrado.
               </p>
             </div>
 
@@ -641,6 +639,7 @@ function Profile({
                   minLength={2}
                   maxLength={100}
                   autoComplete="name"
+                  disabled={guardandoNombre}
                   required
                 />
               </div>
@@ -656,11 +655,6 @@ function Profile({
                   value={perfil.email}
                   disabled
                 />
-
-                <small>
-                  El correo electrónico no se puede
-                  modificar por ahora.
-                </small>
               </div>
 
               {errorPerfil && (
@@ -721,68 +715,23 @@ function Profile({
             <div className="profile-card-heading">
               <h2>Seguridad de la cuenta</h2>
               <p>
-                Cambia tu contraseña para mantener
-                protegida tu información.
+                Introduce tu contraseña actual y elige una nueva que cumpla los requisitos de seguridad.
               </p>
             </div>
 
             <form onSubmit={guardarContrasena}>
-              <div className="profile-field">
-                <label htmlFor="profile-current-password">
-                  Contraseña actual
-                </label>
-
-                <input
-                  id="profile-current-password"
-                  type="password"
-                  value={contrasenaActual}
-                  onChange={(event) =>
-                    setContrasenaActual(event.target.value)
-                  }
-                  autoComplete="current-password"
-                  required
-                />
+              <CampoPassword id="profile-current-password" etiqueta="Contraseña actual"
+                valor={contrasenaActual} onChange={setContrasenaActual}
+                autoComplete="current-password" disabled={guardandoContrasena} />
+              <CampoPassword id="profile-new-password" etiqueta="Nueva contraseña"
+                valor={contrasenaNueva} onChange={setContrasenaNueva}
+                autoComplete="new-password" disabled={guardandoContrasena} />
+              <div className="profile-password-requirements">
+                <PasswordRequirements password={contrasenaNueva} />
               </div>
-
-              <div className="profile-field">
-                <label htmlFor="profile-new-password">
-                  Nueva contraseña
-                </label>
-
-                <input
-                  id="profile-new-password"
-                  type="password"
-                  value={contrasenaNueva}
-                  onChange={(event) =>
-                    setContrasenaNueva(event.target.value)
-                  }
-                  minLength={12}
-                  maxLength={72}
-                  autoComplete="new-password"
-                  required
-                />
-
-                <small>
-                  Utiliza entre 12 y 72 caracteres.
-                </small>
-              </div>
-
-              <div className="profile-field">
-                <label htmlFor="profile-confirm-password">
-                  Confirmar nueva contraseña
-                </label>
-
-                <input
-                  id="profile-confirm-password"
-                  type="password"
-                  value={confirmarContrasena}
-                  onChange={(event) =>
-                    setConfirmarContrasena(event.target.value)
-                  }
-                  autoComplete="new-password"
-                  required
-                />
-              </div>
+              <CampoPassword id="profile-confirm-password" etiqueta="Confirmar nueva contraseña"
+                valor={confirmarContrasena} onChange={setConfirmarContrasena}
+                autoComplete="new-password" disabled={guardandoContrasena} />
 
               {errorContrasena && (
                 <p

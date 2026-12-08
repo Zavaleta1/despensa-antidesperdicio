@@ -88,7 +88,17 @@ function Recipes({
 
   const productosDisponibles = useMemo(() => {
     return productos
-      .filter((producto) => Number(producto.quantity) > 0)
+      .filter((producto) => {
+        const dias = Number(producto.days_remaining);
+        return (
+          Number(producto.quantity) > 0 &&
+          producto.expiration_level !== "agotado" &&
+          producto.expiration_level !== "caducado" &&
+          producto.days_remaining != null &&
+          String(producto.days_remaining).trim() !== "" &&
+          Number.isFinite(dias) && dias >= 0
+        );
+      })
       .sort((a, b) =>
         (a.name || "").localeCompare(b.name || "", "es", {
           sensitivity: "base",
@@ -261,9 +271,10 @@ function Recipes({
           <h1>¿Qué puedo cocinar?</h1>
 
           <p>
-            Aprovecha los alimentos de tu despensa
-            para encontrar recetas y evitar que se
-            desperdicien.
+            Encuentra ideas de recetas con los alimentos de tu despensa.
+            Prioriza los productos cercanos a caducar para reducir
+            el desperdicio. Comprueba siempre que los ingredientes
+            sean aptos para el consumo.
           </p>
         </section>
 
@@ -291,7 +302,8 @@ function Recipes({
                 <h2>Elige cómo quieres cocinar</h2>
 
                 <p>
-                  Selecciona una de las tres opciones.
+                  Elige si deseas aprovechar todos los productos críticos,
+                  seleccionar algunos de ellos o combinar otros ingredientes.
                 </p>
               </div>
 
@@ -309,7 +321,7 @@ function Recipes({
                   </span>
 
                   <strong>
-                    Usar todos los próximos a caducar
+                    Usar todos los productos críticos
                   </strong>
 
                   <span>
@@ -318,8 +330,11 @@ function Recipes({
                   </span>
 
                   <small>
-                    {productosCriticos.length} disponibles
-                  </small>
+  {productosCriticos.length}{" "}
+  {productosCriticos.length === 1
+    ? "disponible"
+    : "disponibles"}
+</small>
                 </button>
 
                 <button
@@ -335,12 +350,12 @@ function Recipes({
                   </span>
 
                   <strong>
-                    Elegir productos próximos a caducar
+                    Elegir productos críticos
                   </strong>
 
                   <span>
-                    Selecciona únicamente los alimentos
-                    próximos a caducar que quieras utilizar.
+                    Selecciona los alimentos que caducan entre hoy y
+                    los próximos 3 días que quieras utilizar.
                   </span>
 
                   <small>
@@ -365,13 +380,16 @@ function Recipes({
                   </strong>
 
                   <span>
-                    Combina cualquier alimento disponible
-                    de tu despensa.
+                    Combina alimentos con existencias y fecha de
+                    caducidad registrada que aún no ha vencido.
                   </span>
 
                   <small>
-                    {productosDisponibles.length} disponibles
-                  </small>
+  {productosDisponibles.length}{" "}
+  {productosDisponibles.length === 1
+    ? "disponible"
+    : "disponibles"}
+</small>
                 </button>
               </div>
             </section>
@@ -390,8 +408,12 @@ function Recipes({
 
                 <p>
                   {modo === OPCIONES.TODOS
-                    ? "Estos son los alimentos que utilizaremos para buscar recetas."
+                    ? "Se incluyen automáticamente los productos críticos (0 a 3 días)."
                     : "Marca uno o varios alimentos para incluirlos en la búsqueda."}
+                </p>
+                <p>
+                  No se incluyen productos caducados, agotados o sin
+                  información válida de caducidad.
                 </p>
               </div>
 
@@ -401,13 +423,13 @@ function Recipes({
 
                   <h3>
                     {modo === OPCIONES.LIBRE
-                      ? "No tienes alimentos disponibles"
-                      : "No hay productos próximos a caducar"}
+                      ? "No tienes ingredientes elegibles"
+                      : "No hay productos críticos (0 a 3 días)"}
                   </h3>
 
                   <p>
                     {modo === OPCIONES.LIBRE
-                      ? "Agrega alimentos a tu despensa para buscar recetas."
+                      ? "Agrega alimentos o revisa sus existencias y fechas de caducidad."
                       : "Puedes elegir la opción libre para cocinar con otros alimentos."}
                   </p>
 
@@ -479,6 +501,13 @@ function Recipes({
                           ? "ingrediente"
                           : "ingredientes"
                       }.`}
+                </p>
+
+                <p>
+                  Google se abrirá en una pestaña nueva con los nombres
+                  de los ingredientes seleccionados. La búsqueda no modifica
+                  las cantidades de tu inventario ni garantiza que las recetas
+                  utilicen todos los ingredientes.
                 </p>
 
                 {nombresIngredientes.length > 0 && (

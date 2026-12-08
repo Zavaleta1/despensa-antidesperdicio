@@ -14,6 +14,10 @@ const router = express.Router();
 const BUCKET = "profile-images";
 const TAMANO_MAXIMO = 2 * 1024 * 1024;
 
+const {
+  validarPassword,
+} = require("../utils/passwordValidator");
+
 // Todas las rutas requieren autenticación.
 router.use(authMiddleware);
 
@@ -246,15 +250,14 @@ router.put("/password", async (req, res) => {
       });
     }
 
-    if (
-      newPassword.length < 12 ||
-      newPassword.length > 72
-    ) {
-      return res.status(400).json({
-        message:
-          "La nueva contraseña debe tener entre 12 y 72 caracteres",
-      });
-    }
+   const validacion = validarPassword(newPassword);
+
+if (!validacion.valida) {
+  return res.status(400).json({
+    message: validacion.errores.join(". "),
+    errores: validacion.errores,
+  });
+}
 
     const result = await pool.query(
       `

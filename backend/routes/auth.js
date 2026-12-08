@@ -11,6 +11,9 @@ const {
 } = require("../services/emailService");
 
 const router = express.Router();
+const {
+  validarPassword,
+} = require("../utils/passwordValidator");
 
 // ==========================================
 // CONFIGURACIÓN DE RECUPERACIÓN
@@ -118,19 +121,14 @@ router.post("/register", async (req, res) => {
       });
     }
 
-    if (password.length < 8) {
-      return res.status(400).json({
-        message:
-          "La contraseña debe tener al menos 8 caracteres",
-      });
-    }
+   const validacion = validarPassword(password);
 
-    if (Buffer.byteLength(password, "utf8") > 72) {
-      return res.status(400).json({
-        message:
-          "La contraseña no debe superar 72 bytes",
-      });
-    }
+if (!validacion.valida) {
+  return res.status(400).json({
+    message: validacion.errores.join(". "),
+    errores: validacion.errores,
+  });
+}
 
     const nombreLimpio = name.trim();
 
@@ -601,16 +599,14 @@ router.post("/reset-password", async (req, res) => {
     });
   }
 
-  if (
-    typeof password !== "string" ||
-    password.length < 8 ||
-    Buffer.byteLength(password, "utf8") > 72
-  ) {
-    return res.status(400).json({
-      message:
-        "La contraseña debe tener al menos 8 caracteres y no superar 72 bytes",
-    });
-  }
+  const validacion = validarPassword(password);
+
+if (!validacion.valida) {
+  return res.status(400).json({
+    message: validacion.errores.join(". "),
+    errores: validacion.errores,
+  });
+}
 
   const tokenHash = generarHashToken(token);
 

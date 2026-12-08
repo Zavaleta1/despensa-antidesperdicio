@@ -3,26 +3,22 @@
 ========================================= */
 
 .settings-heading {
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 .settings-eyebrow {
   display: inline-block;
   margin-bottom: 8px;
-
-  color: #5c8f6b;
-
-  font-size: 11px;
+  color: #34754a;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.4px;
 }
 
 .settings-heading h1 {
   margin: 0;
-
   color: #23372a;
-
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(26px, 3vw, 32px);
   line-height: 1.1;
 }
 
@@ -31,16 +27,12 @@
 }
 
 .settings-heading p {
-  max-width: 650px;
-
+  max-width: 900px;
   margin: 12px 0 0;
-
-  color: #77847c;
-
-  font-size: 14px;
+  color: #526459;
+  font-size: 16px;
   line-height: 1.7;
 }
-
 
 /* =========================================
    CONTENIDO
@@ -48,9 +40,8 @@
 
 .settings-content {
   display: grid;
-  gap: 22px;
+  gap: 16px;
 }
-
 
 /* =========================================
    TARJETAS
@@ -58,10 +49,8 @@
 
 .settings-card {
   overflow: hidden;
-
   border: 1px solid #e3ebe5;
   border-radius: 20px;
-
   background: #ffffff;
 
   box-shadow:
@@ -69,12 +58,10 @@
 }
 
 .settings-card-header {
-  padding: 24px 26px;
-
+  padding: 16px 20px;
   display: flex;
   align-items: flex-start;
-  gap: 16px;
-
+  gap: 12px;
   border-bottom: 1px solid #edf1ee;
 
   background:
@@ -86,16 +73,13 @@
 }
 
 .settings-card-icon {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 14px;
-
   background: #eaf5ed;
   color: #34754a;
 }
@@ -108,7 +92,6 @@
 .settings-card-icon svg {
   width: 23px;
   height: 23px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -118,50 +101,41 @@
 
 .settings-card-header > div:last-child > span {
   display: block;
-
   margin-bottom: 5px;
-
-  color: #7b9a83;
-
-  font-size: 10px;
+  color: #526f59;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.2px;
 }
 
 .settings-card-header h2 {
   margin: 0 0 5px;
-
   color: #293a30;
-
-  font-size: 19px;
+  font-size: 22px;
 }
 
 .settings-card-header p {
   margin: 0;
-
-  color: #829087;
-
-  font-size: 13px;
+  color: #526459;
+  font-size: 15px;
   line-height: 1.5;
 }
-
 
 /* =========================================
    OPCIONES GENERALES
 ========================================= */
 
 .settings-options {
-  padding: 4px 26px;
+  padding: 4px 20px;
 }
 
 .settings-option {
-  min-height: 90px;
-
+  min-height: 72px;
+  padding-block: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-
+  gap: 16px;
   border-bottom: 1px solid #edf1ee;
 }
 
@@ -170,6 +144,7 @@
 }
 
 .settings-option-main {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -179,11 +154,9 @@
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 12px;
 }
 
@@ -200,7 +173,6 @@
 .settings-option-icon svg {
   width: 21px;
   height: 21px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -211,46 +183,40 @@
 .settings-option strong,
 .settings-level strong {
   display: block;
-
   margin-bottom: 4px;
-
   color: #33443a;
-
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .settings-option p,
 .settings-level p {
   margin: 0;
-
-  color: #89958e;
-
-  font-size: 12px;
+  color: #526459;
+  font-size: 15px;
   line-height: 1.5;
 }
 
 .settings-email {
+  overflow-wrap: anywhere;
   color: #4e795c;
   font-weight: 700;
 }
-
 
 /* =========================================
    SEMÁFORO
 ========================================= */
 
 .settings-levels {
-  padding: 4px 26px;
+  padding: 4px 20px;
 }
 
 .settings-level {
-  min-height: 78px;
-
+  min-height: 68px;
+  padding-block: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
-
+  gap: 16px;
   border-bottom: 1px solid #edf1ee;
 }
 
@@ -259,6 +225,7 @@
 }
 
 .settings-level-information {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -268,14 +235,16 @@
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-
   border-radius: 50%;
 
   box-shadow:
     0 0 0 5px rgba(0, 0, 0, 0.035);
 }
 
-.settings-level-dot.expired,
+.settings-level-dot.expired {
+  background: #991b1b;
+}
+
 .settings-level-dot.critical {
   background: #d95858;
 }
@@ -292,25 +261,19 @@
   background: #55a86b;
 }
 
-
 /* =========================================
    SWITCH
 ========================================= */
 
 .settings-switch {
   position: relative;
-
   width: 48px;
   height: 27px;
   flex-shrink: 0;
-
   padding: 0;
-
   border: none;
   border-radius: 999px;
-
-  background: #d7ded9;
-
+  background: #68786e;
   cursor: pointer;
 
   transition:
@@ -320,15 +283,11 @@
 
 .settings-switch span {
   position: absolute;
-
   top: 4px;
   left: 4px;
-
   width: 19px;
   height: 19px;
-
   border-radius: 50%;
-
   background: #ffffff;
 
   box-shadow:
@@ -346,13 +305,13 @@
   transform: translateX(21px);
 }
 
-.settings-switch:hover {
+.settings-switch:hover:not(:disabled) {
   box-shadow:
     0 0 0 4px rgba(52, 117, 74, 0.08);
 }
 
 .settings-switch:focus-visible {
-  outline: 3px solid rgba(52, 117, 74, 0.2);
+  outline: 3px solid #34754a;
   outline-offset: 3px;
 }
 
@@ -361,40 +320,32 @@
   opacity: 0.55;
 }
 
-
 /* =========================================
    MENSAJES
 ========================================= */
 
 .settings-message {
   padding: 14px 17px;
-
   display: flex;
   align-items: center;
   gap: 10px;
-
   border-radius: 12px;
-
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
 }
 
 .settings-message span {
   width: 23px;
   height: 23px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
-
   font-weight: 800;
 }
 
 .settings-message.success {
   border: 1px solid #d7eadc;
-
   background: #f1f8f3;
   color: #34754a;
 }
@@ -405,7 +356,6 @@
 
 .settings-message.error {
   border: 1px solid #f1d3d3;
-
   background: #fff4f4;
   color: #b64c4c;
 }
@@ -414,31 +364,22 @@
   background: #f8dddd;
 }
 
-
 /* =========================================
    ACCIONES
 ========================================= */
 
 .settings-actions {
-  position: sticky;
-  bottom: 20px;
-  z-index: 10;
-
-  padding: 17px 20px;
-
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-
   border: 1px solid #e0e9e2;
   border-radius: 16px;
-
   background: rgba(255, 255, 255, 0.94);
 
   box-shadow:
     0 14px 40px rgba(32, 65, 41, 0.12);
-
   backdrop-filter: blur(10px);
 }
 
@@ -446,19 +387,15 @@
   display: flex;
   align-items: center;
   gap: 8px;
-
-  color: #7e8b83;
-
-  font-size: 12px;
+  color: #526459;
+  font-size: 14px;
   font-weight: 650;
 }
 
 .unsaved-dot {
   width: 8px;
   height: 8px;
-
   border-radius: 50%;
-
   background: #e89a3c;
 }
 
@@ -475,16 +412,12 @@
 
 .settings-secondary-button,
 .settings-save-button {
-  min-height: 42px;
-
+  min-height: 44px;
   padding: 0 18px;
-
   border-radius: 10px;
-
   cursor: pointer;
-
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 750;
 
   transition:
@@ -495,12 +428,11 @@
 
 .settings-secondary-button {
   border: 1px solid #dfe6e1;
-
   background: #ffffff;
   color: #66746b;
 }
 
-.settings-secondary-button:hover {
+.settings-secondary-button:hover:not(:disabled) {
   background: #f6f8f6;
 }
 
@@ -509,9 +441,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-
   border: none;
-
   background: #34754a;
   color: #ffffff;
 
@@ -522,7 +452,6 @@
 .settings-save-button svg {
   width: 17px;
   height: 17px;
-
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -532,18 +461,15 @@
 
 .settings-save-button:hover:not(:disabled) {
   transform: translateY(-1px);
-
   background: #2c693f;
 }
 
+.settings-secondary-button:disabled,
 .settings-save-button:disabled {
   cursor: not-allowed;
-
   box-shadow: none;
-
   opacity: 0.5;
 }
-
 
 /* =========================================
    CARGADORES
@@ -551,55 +477,42 @@
 
 .settings-state {
   min-height: 300px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
   padding: 40px;
-
   border: 1px solid #e4ebe6;
   border-radius: 18px;
-
   background: #ffffff;
-
   text-align: center;
 }
 
 .settings-state h3 {
   margin: 16px 0 6px;
-
   color: #34463a;
 }
 
 .settings-state p {
   margin: 0;
-
-  color: #839087;
-
-  font-size: 13px;
+  color: #526459;
+  font-size: 15px;
 }
 
 .settings-state.error {
   border-color: #f0d5d5;
-
   background: #fffafa;
 }
 
 .settings-state-icon {
   width: 48px;
   height: 48px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
-
   background: #fbe5e5;
   color: #c55353;
-
   font-size: 22px;
   font-weight: 800;
 }
@@ -607,7 +520,6 @@
 .settings-loader,
 .button-loader {
   border-radius: 50%;
-
   border-style: solid;
 
   animation:
@@ -617,7 +529,6 @@
 .settings-loader {
   width: 32px;
   height: 32px;
-
   border-width: 3px;
   border-color:
     #dce7df
@@ -629,7 +540,6 @@
 .button-loader {
   width: 14px;
   height: 14px;
-
   border-width: 2px;
   border-color:
     rgba(255, 255, 255, 0.4)
@@ -643,7 +553,6 @@
     transform: rotate(360deg);
   }
 }
-
 
 /* =========================================
    RESPONSIVE
@@ -669,12 +578,11 @@
   }
 
   .settings-option {
-    min-height: 100px;
+    min-height: 72px;
   }
 
   .settings-actions {
     bottom: 82px;
-
     flex-direction: column;
     align-items: stretch;
   }
@@ -693,14 +601,13 @@
   }
 }
 
-
 @media (max-width: 480px) {
   .settings-heading h1 {
     font-size: 29px;
   }
 
   .settings-heading p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .settings-card-header {
@@ -722,7 +629,7 @@
 
   .settings-option p,
   .settings-level p {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .settings-level-information {
@@ -732,4 +639,16 @@
   .settings-actions {
     padding: 13px;
   }
+}
+.settings-secondary-button:focus-visible,
+.settings-save-button:focus-visible {
+  outline: 3px solid #34754a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-switch, .settings-switch span,
+  .settings-save-button, .settings-secondary-button { transition: none; }
+  .settings-loader, .settings-actions .button-loader { animation: none; }
+  .settings-save-button:hover:not(:disabled) { transform: none; }
 }

@@ -9,7 +9,7 @@ function DashboardHero({
     <section className="dashboard-heading">
       <div>
         <span className="dashboard-eyebrow">
-          MI DESPENSA
+          PANEL DE INICIO
         </span>
 
         <h1>
@@ -17,8 +17,10 @@ function DashboardHero({
         </h1>
 
         <p>
-          Aquí tienes un resumen de tus alimentos
-          y de los productos que necesitan atención.
+          Consulta el estado general de tu despensa,
+          identifica los alimentos próximos a caducar
+          y descubre cuáles necesitan atención
+          prioritaria para prevenir el desperdicio.
         </p>
       </div>
 

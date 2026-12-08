@@ -2,9 +2,6 @@
 import { Fragment, useEffect, useState } from "react";
 
 import {
-  PieChart,
-  Pie,
-  Cell,
   Tooltip,
   Legend,
   BarChart,
@@ -18,6 +15,7 @@ import {
 import AppLayout from "../components/layout/AppLayout";
 
 import {
+  obtenerProductos,
   obtenerHistorialMovimientos,
   obtenerHistorialAuditoria,
 } from "../services/productService";
@@ -45,50 +43,55 @@ function obtenerClaveFecha(fecha) {
   return `${anio}-${mes}-${dia}`;
 }
 
-function generarDatosSemanales(movimientos) {
+function generarDatosPorPeriodo(movimientos, periodo) {
   const hoy = new Date();
-  const dias = [];
-
-  for (let i = 6; i >= 0; i--) {
-    const fecha = new Date(
-      hoy.getFullYear(),
-      hoy.getMonth(),
-      hoy.getDate() - i
-    );
-
-    dias.push({
-      clave: obtenerClaveFecha(fecha),
-      fecha: fecha.toLocaleDateString("es-MX", {
-        day: "2-digit",
-        month: "short",
-      }),
+  hoy.setHours(0, 0, 0, 0);
+  const fin = new Date(hoy);
+  fin.setDate(fin.getDate() + 1);
+  const mensual = periodo === "todos";
+  const semanal = periodo === "90";
+  const registros = movimientos.filter(m => m.created_at &&
+    ["consumed", "wasted"].includes(m.movement_type))
+    .map(m => ({ ...m, fechaMovimiento: new Date(m.created_at) }))
+    .filter(m => !Number.isNaN(m.fechaMovimiento.getTime()) && m.fechaMovimiento < fin);
+  if (mensual && !registros.length) return [];
+  const inicio = new Date(hoy);
+  if (mensual) {
+    for (const m of registros) {
+      if (m.fechaMovimiento < inicio) inicio.setTime(m.fechaMovimiento.getTime());
+    }
+    inicio.setDate(1);
+  } else {
+    inicio.setDate(inicio.getDate() - Number(periodo) + 1);
+  }
+  inicio.setHours(0, 0, 0, 0);
+  const formatoDia = fecha => fecha.toLocaleDateString("es-MX", { day: "2-digit", month: "short" });
+  const datos = [];
+  let cursor = new Date(inicio);
+  while (cursor < fin) {
+    const siguiente = new Date(cursor);
+    if (mensual) siguiente.setMonth(siguiente.getMonth() + 1);
+    else siguiente.setDate(siguiente.getDate() + (semanal ? 7 : 1));
+    const limite = new Date(Math.min(siguiente.getTime(), fin.getTime()));
+    const ultimoDia = new Date(limite);
+    ultimoDia.setDate(ultimoDia.getDate() - 1);
+    const grupo = {
+      clave: obtenerClaveFecha(cursor),
+      fecha: mensual ? cursor.toLocaleDateString("es-MX", { month: "short", year: "numeric" })
+        : semanal ? `${formatoDia(cursor)} – ${formatoDia(ultimoDia)}` : formatoDia(cursor),
       consumidos: 0,
       desperdiciados: 0,
-    });
+    };
+    for (const m of registros) {
+      if (m.fechaMovimiento >= cursor && m.fechaMovimiento < limite) {
+        if (m.movement_type === "consumed") grupo.consumidos++;
+        else grupo.desperdiciados++;
+      }
+    }
+    datos.push(grupo);
+    cursor = siguiente;
   }
-
-  movimientos.forEach((movimiento) => {
-    const fechaMovimiento = new Date(movimiento.created_at);
-
-    if (Number.isNaN(fechaMovimiento.getTime())) {
-      return;
-    }
-
-    const clave = obtenerClaveFecha(fechaMovimiento);
-    const dia = dias.find((item) => item.clave === clave);
-
-    if (!dia) return;
-
-    if (movimiento.movement_type === "consumed") {
-      dia.consumidos += 1;
-    }
-
-    if (movimiento.movement_type === "wasted") {
-      dia.desperdiciados += 1;
-    }
-  });
-
-  return dias;
+  return datos;
 }
 
 // ==========================================
@@ -175,6 +178,28 @@ function Summary({
   // ==========================================
   // ESTADOS DEL HISTORIAL DE MOVIMIENTOS
   // ==========================================
+
+  const [productos, setProductos] = useState([]);
+  const [cargandoProductos, setCargandoProductos] = useState(true);
+  const [errorProductos, setErrorProductos] = useState("");
+
+  useEffect(() => {
+    let activo = true;
+    setCargandoProductos(true);
+    setErrorProductos("");
+    obtenerProductos(token)
+      .then((datos) => {
+        if (!Array.isArray(datos)) throw new Error("Respuesta de productos no válida.");
+        if (activo) setProductos(datos);
+      })
+      .catch((err) => {
+        if (!activo) return;
+        if (err.status === 401) { onLogout(); return; }
+        setErrorProductos(err.message || "No se pudo cargar la despensa.");
+      })
+      .finally(() => { if (activo) setCargandoProductos(false); });
+    return () => { activo = false; };
+  }, [token, onLogout]);
 
   const [movimientos, setMovimientos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -418,21 +443,26 @@ function Summary({
   // DATOS DE LAS GRÁFICAS
   // ==========================================
 
-  const datosGraficaCircular = [
-    {
-      nombre: "Consumidos",
-      cantidad: consumidos.length,
-      color: COLORES.consumed,
-    },
-    {
-      nombre: "Desperdiciados",
-      cantidad: desperdiciados.length,
-      color: COLORES.wasted,
-    },
-  ];
-
-  const datosGraficaSemanal =
-    generarDatosSemanales(movimientosPeriodo);
+  const estadosCaducidad = [
+    { nivel: "vigente", nombre: "Vigentes", color: "#16a34a" },
+    { nivel: "atencion", nombre: "En atención", color: "#eab308" },
+    { nivel: "proximo", nombre: "Próximos a caducar", color: "#f59e0b" },
+    { nivel: "critico", nombre: "Críticos", color: "#ef4444" },
+    { nivel: "caducado", nombre: "Caducados", color: "#991b1b" },
+    { nivel: "agotado", nombre: "Agotados", color: "#9ca3af" },
+  ].map((estado) => ({
+    ...estado,
+    cantidad: productos.filter((producto) => producto.expiration_level === estado.nivel).length,
+  }));
+  const sinClasificar = productos.length - estadosCaducidad.reduce((total, estado) => total + estado.cantidad, 0);
+  if (sinClasificar > 0) estadosCaducidad.push({ nivel: "otro", nombre: "Sin clasificar", color: "#64748b", cantidad: sinClasificar });
+  const maximoEstado = Math.max(1, ...estadosCaducidad.map((estado) => estado.cantidad));
+  const datosGrafica = generarDatosPorPeriodo(movimientosPeriodo, periodo);
+  const agrupacionGrafica = periodo === "todos" ? "mes" : periodo === "90" ? "semana" : "día";
+  const descripcionGrafica = periodo === "todos"
+    ? "Número de movimientos registrados durante todo el historial, agrupados por mes."
+    : `Número de movimientos registrados durante los últimos ${periodo} días, incluido hoy, agrupados por ${agrupacionGrafica}.`;
+  const hayMovimientosGrafica = datosGrafica.some((dia) => dia.consumidos + dia.desperdiciados > 0);
 
   // ==========================================
   // FILTROS DEL HISTORIAL DE MOVIMIENTOS
@@ -743,77 +773,23 @@ function Summary({
             GRÁFICAS
         ====================================== */}
 
-        {!cargando && !error && (
-          <div className="summary-charts">
-
-            {/* GRÁFICA CIRCULAR */}
-
-            <article className="summary-chart-card">
-              <h2>Consumo vs. desperdicio</h2>
-
-              <p>
-                Proporción de movimientos
-                registrados.
-              </p>
-
-              {totalMovimientos === 0 ? (
-                <div className="summary-chart-empty">
-                  No hay datos para mostrar.
-                </div>
-              ) : (
-                <div className="summary-chart-container">
-                  <ResponsiveContainer
-                    width="100%"
-                    height="100%"
-                  >
-                    <PieChart>
-                      <Pie
-                        data={datosGraficaCircular}
-                        dataKey="cantidad"
-                        nameKey="nombre"
-                        cx="50%"
-                        cy="45%"
-                        innerRadius={55}
-                        outerRadius={90}
-                        paddingAngle={3}
-                      >
-                        {datosGraficaCircular.map(
-                          (item) => (
-                            <Cell
-                              key={item.nombre}
-                              fill={item.color}
-                            />
-                          )
-                        )}
-                      </Pie>
-
-                      <Tooltip
-                        formatter={(valor) => [
-                          valor,
-                          "Movimientos",
-                        ]}
-                      />
-
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </article>
-
+        <div className="summary-charts">
             {/* GRÁFICA DE BARRAS */}
 
             <article className="summary-chart-card">
-              <h2>Movimientos por día</h2>
+              <h2>Consumo y desperdicio por {agrupacionGrafica}</h2>
 
               <p>
-                Consumos y desperdicios de los
-                últimos 7 días.
+                {descripcionGrafica}
               </p>
 
-              {movimientosPeriodo.length === 0 ? (
+              {cargando ? (
+                <div className="summary-chart-empty">Cargando movimientos...</div>
+              ) : error ? (
+                <div className="summary-error">{error}</div>
+              ) : !hayMovimientosGrafica ? (
                 <div className="summary-chart-empty">
-                  No hay datos para mostrar.
+                  No hay movimientos en el período seleccionado.
                 </div>
               ) : (
                 <div className="summary-chart-container">
@@ -822,7 +798,7 @@ function Summary({
                     height="100%"
                   >
                     <BarChart
-                      data={datosGraficaSemanal}
+                      data={datosGrafica}
                       margin={{
                         top: 15,
                         right: 15,
@@ -837,6 +813,7 @@ function Summary({
 
                       <XAxis
                         dataKey="fecha"
+                        minTickGap={20}
                         tick={{
                           fontSize: 12,
                         }}
@@ -849,7 +826,7 @@ function Summary({
                         }}
                       />
 
-                      <Tooltip />
+                      <Tooltip formatter={(valor, nombre) => [`${valor} movimientos`, nombre]} />
                       <Legend />
 
                       <Bar
@@ -857,6 +834,7 @@ function Summary({
                         name="Consumidos"
                         fill={COLORES.consumed}
                         radius={[5, 5, 0, 0]}
+                        maxBarSize={45}
                       />
 
                       <Bar
@@ -864,14 +842,52 @@ function Summary({
                         name="Desperdiciados"
                         fill={COLORES.wasted}
                         radius={[5, 5, 0, 0]}
+                        maxBarSize={45}
                       />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               )}
+              <small className="summary-chart-note">
+                Eje horizontal: períodos agrupados por {agrupacionGrafica}. Eje vertical: número de movimientos.
+                Las barras verdes indican consumo y las rojas desperdicio.
+                Esta gráfica se ajusta al período seleccionado y cuenta movimientos, no cantidades de alimentos.
+              </small>
+            </article>
+            <article className="summary-chart-card">
+              <h2>Estado actual de tu despensa</h2>
+              <p>Productos agrupados por su estado de caducidad y disponibilidad.</p>
+              {cargandoProductos ? (
+                <div className="summary-chart-empty">Cargando productos...</div>
+              ) : errorProductos ? (
+                <div className="summary-error">{errorProductos}</div>
+              ) : productos.length === 0 ? (
+                <div className="summary-chart-empty">No hay productos registrados.</div>
+              ) : (
+                <div className="summary-expiration-list">
+                  {estadosCaducidad.map((estado) => (
+                    <div key={estado.nivel}>
+                      <div className="summary-expiration-row">
+                        <strong>{estado.nombre}</strong>
+                        <span>{estado.cantidad} {estado.cantidad === 1 ? "producto" : "productos"}</span>
+                      </div>
+                      <div className="summary-expiration-track" aria-hidden="true">
+                        <div className="summary-expiration-fill" style={{ width: `${estado.cantidad / maximoEstado * 100}%`, backgroundColor: estado.color }} />
+                      </div>
+                    </div>
+                  ))}
+                  <div className="summary-expiration-row summary-expiration-total">
+                    <strong>Total de productos registrados</strong><strong>{productos.length}</strong>
+                  </div>
+                </div>
+              )}
+              <small className="summary-chart-note">
+                Las barras comparan el número de productos por estado; no suman sus cantidades.
+                Revisa los productos próximos a caducar y críticos. Los caducados requieren revisión.
+                Los agotados no tienen existencias. El filtro de período no afecta esta gráfica.
+              </small>
             </article>
           </div>
-        )}
 
         {/* ======================================
             PRODUCTOS CON MAYOR DESPERDICIO
@@ -942,9 +958,7 @@ function Summary({
             )}
 
             <small>
-              Este ranking cuenta movimientos,
-              no suma cantidades ni compara
-              unidades.
+              La barra más larga corresponde al producto con más registros de desperdicio. Este ranking cuenta movimientos, no suma cantidades ni compara unidades.
             </small>
           </section>
         )}

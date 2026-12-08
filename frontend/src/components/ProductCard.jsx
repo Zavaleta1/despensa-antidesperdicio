@@ -1,3 +1,4 @@
+
 function ProductCard({
   producto,
   onEditar,
@@ -5,6 +6,18 @@ function ProductCard({
   onConsumir,
   onDesperdiciar,
 }) {
+  // ==========================================
+  // DISPONIBILIDAD
+  // ==========================================
+
+  const estaAgotado =
+    producto.expiration_level === "agotado" ||
+    Number(producto.quantity) <= 0;
+
+  const nivelCaducidad = estaAgotado
+    ? "agotado"
+    : producto.expiration_level || "sin-fecha";
+
   // ==========================================
   // FORMATEAR FECHA
   // ==========================================
@@ -21,7 +34,6 @@ function ProductCard({
     return `${dia}/${mes}/${anio}`;
   };
 
-
   // ==========================================
   // TEXTO DE CADUCIDAD
   // ==========================================
@@ -29,7 +41,7 @@ function ProductCard({
   const obtenerTextoCaducidad = () => {
     const dias = producto.days_remaining;
 
-    if (producto.expiration_level === "agotado") {
+    if (estaAgotado) {
       return "Producto agotado";
     }
 
@@ -56,13 +68,12 @@ function ProductCard({
     return `Faltan ${dias} días`;
   };
 
-
   // ==========================================
   // INDICADOR DEL SEMÁFORO
   // ==========================================
 
   const obtenerIndicador = () => {
-    switch (producto.expiration_level) {
+    switch (nivelCaducidad) {
       case "caducado":
       case "critico":
         return "🔴";
@@ -84,6 +95,62 @@ function ProductCard({
     }
   };
 
+  // ==========================================
+  // RECOMENDACIÓN SEGÚN EL ESTADO
+  // ==========================================
+
+  const obtenerRecomendacion = () => {
+    switch (nivelCaducidad) {
+      case "caducado":
+        return (
+          "La fecha de caducidad ha pasado. " +
+          "No consumas este alimento. " +
+          "Si lo desechas, registra su desperdicio."
+        );
+
+      case "critico":
+        return (
+          "Este alimento está muy cerca de caducar. " +
+          "Prioriza su aprovechamiento únicamente " +
+          "si todavía es apto para el consumo."
+        );
+
+      case "proximo":
+        return (
+          "Planea aprovechar este alimento durante " +
+          "los próximos días, siempre que sea apto " +
+          "para el consumo, para evitar desperdiciarlo."
+        );
+
+      case "atencion":
+        return (
+          "Incluye este alimento en tu planificación " +
+          "de comidas y mantente pendiente de su " +
+          "fecha de caducidad."
+        );
+
+      case "vigente":
+        return (
+          "Este alimento tiene mayor tiempo antes " +
+          "de su caducidad. Consérvalo adecuadamente " +
+          "y revisa su estado antes de consumirlo."
+        );
+
+      case "agotado":
+        return (
+          "No quedan existencias de este producto. " +
+          "No puedes registrar nuevos movimientos " +
+          "hasta actualizar su cantidad."
+        );
+
+      default:
+        return (
+          "Revisa la información de caducidad " +
+          "registrada para clasificar correctamente " +
+          "este alimento."
+        );
+    }
+  };
 
   // ==========================================
   // CATEGORÍA
@@ -95,16 +162,13 @@ function ProductCard({
   const nombreCategoria =
     producto.category_name || "Sin categoría";
 
-
   // ==========================================
   // INTERFAZ
   // ==========================================
 
   return (
     <article
-      className={`product-card product-card-${
-        producto.expiration_level || "sin-fecha"
-      }`}
+      className={`product-card product-card-${nivelCaducidad}`}
     >
       {/* ======================================
           CABECERA
@@ -131,21 +195,23 @@ function ProductCard({
         </div>
 
         <div
-          className={`expiration-badge expiration-${
-            producto.expiration_level || "sin-fecha"
-          }`}
+          className={`expiration-badge expiration-${nivelCaducidad}`}
         >
-          <span className="expiration-dot">
+          <span
+            className="expiration-dot"
+            aria-hidden="true"
+          >
             {obtenerIndicador()}
           </span>
 
           <span>
-            {producto.expiration_status ||
-              "Sin estado"}
+            {estaAgotado
+              ? "Agotado"
+              : producto.expiration_status ||
+                "Sin estado"}
           </span>
         </div>
       </div>
-
 
       {/* ======================================
           CADUCIDAD
@@ -172,22 +238,20 @@ function ProductCard({
         </div>
 
         <div className="product-expiration-text">
-          <span>
-            CADUCIDAD
-          </span>
+          <span>CADUCIDAD</span>
 
           <strong>
             {obtenerTextoCaducidad()}
           </strong>
 
           <small>
+            Fecha registrada:{" "}
             {formatearFecha(
               producto.expiration_date
             )}
           </small>
         </div>
       </div>
-
 
       {/* ======================================
           INFORMACIÓN DEL PRODUCTO
@@ -212,7 +276,7 @@ function ProductCard({
 
           <div>
             <small>
-              CANTIDAD
+              CANTIDAD DISPONIBLE
             </small>
 
             <strong>
@@ -221,7 +285,6 @@ function ProductCard({
             </strong>
           </div>
         </div>
-
 
         {/* UBICACIÓN */}
 
@@ -242,9 +305,7 @@ function ProductCard({
           </span>
 
           <div>
-            <small>
-              UBICACIÓN
-            </small>
+            <small>UBICACIÓN</small>
 
             <strong title={producto.location}>
               {producto.location ||
@@ -253,7 +314,6 @@ function ProductCard({
           </div>
         </div>
       </div>
-
 
       {/* ======================================
           NOTAS
@@ -269,42 +329,81 @@ function ProductCard({
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
 
               <path d="M14 2v6h6" />
-
               <path d="M8 13h8" />
-
               <path d="M8 17h5" />
             </svg>
           </span>
 
-          <p title={producto.notes}>
-            {producto.notes}
-          </p>
+          <div>
+            <strong className="product-notes-label">
+              Notas del producto
+            </strong>
+
+            <p title={producto.notes}>
+              {producto.notes}
+            </p>
+          </div>
         </div>
       )}
 
-{/* ======================================
-    CONSUMO Y DESPERDICIO
-====================================== */}
+      {/* ======================================
+          RECOMENDACIÓN
+      ======================================= */}
 
-<div className="product-movement-actions">
-  <button
-    type="button"
-    className="movement-button consume-button"
-    disabled={Number(producto.quantity) <= 0}
-    onClick={() => onConsumir(producto)}
-  >
-    🍽️ Consumir
-  </button>
+      <div
+        className={`product-recommendation recommendation-${nivelCaducidad}`}
+      >
+        <span
+          className="product-recommendation-icon"
+          aria-hidden="true"
+        >
+          {obtenerIndicador()}
+        </span>
 
-  <button
-    type="button"
-    className="movement-button waste-button"
-    disabled={Number(producto.quantity) <= 0}
-    onClick={() => onDesperdiciar(producto)}
-  >
-    🗑️ Desperdiciar
-  </button>
-</div>
+        <div className="product-recommendation-content">
+          <strong>
+            Recomendación
+          </strong>
+
+          <p>
+            {obtenerRecomendacion()}
+          </p>
+        </div>
+      </div>
+
+      {/* ======================================
+          CONSUMO Y DESPERDICIO
+      ======================================= */}
+
+      <div className="product-movement-actions">
+        <button
+          type="button"
+          className="movement-button consume-button"
+          disabled={estaAgotado}
+          title={
+            estaAgotado
+              ? "No hay existencias disponibles"
+              : "Registrar la cantidad de alimento que consumiste"
+          }
+          onClick={() => onConsumir(producto)}
+        >
+          🍽️ Consumir
+        </button>
+
+        <button
+          type="button"
+          className="movement-button waste-button"
+          disabled={estaAgotado}
+          title={
+            estaAgotado
+              ? "No hay existencias disponibles"
+              : "Registrar la cantidad de alimento que desechaste"
+          }
+          onClick={() => onDesperdiciar(producto)}
+        >
+          🗑️ Desperdiciar
+        </button>
+      </div>
 
       {/* ======================================
           ACCIONES
@@ -314,9 +413,8 @@ function ProductCard({
         <button
           type="button"
           className="edit-button"
-          onClick={() =>
-            onEditar(producto)
-          }
+          title="Modificar la información del producto"
+          onClick={() => onEditar(producto)}
         >
           <svg
             viewBox="0 0 24 24"
@@ -333,22 +431,17 @@ function ProductCard({
         <button
           type="button"
           className="delete-button"
-          onClick={() =>
-            onEliminar(producto)
-          }
+          title="Eliminar el registro del inventario sin registrar desperdicio"
+          onClick={() => onEliminar(producto)}
         >
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
           >
             <path d="M3 6h18" />
-
             <path d="M8 6V4h8v2" />
-
             <path d="M19 6l-1 15H6L5 6" />
-
             <path d="M10 11v6" />
-
             <path d="M14 11v6" />
           </svg>
 
