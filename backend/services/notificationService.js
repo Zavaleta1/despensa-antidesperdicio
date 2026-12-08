@@ -1,3 +1,4 @@
+
 const { pool } = require("../config/database");
 
 const {
@@ -274,6 +275,7 @@ async function generarNotificacionesUsuario(
 
   // ========================================
   // OBTENER PRODUCTOS
+  // Incluye la cantidad disponible
   // ========================================
 
   const productosResult =
@@ -283,6 +285,7 @@ async function generarNotificacionesUsuario(
           id,
           user_id,
           name,
+          quantity,
           expiration_date,
           status
 
@@ -313,6 +316,7 @@ async function generarNotificacionesUsuario(
 
     // ======================================
     // NO NOTIFICABLES
+    // Excluir productos agotados o sin fecha
     // ======================================
 
     if (
@@ -507,6 +511,20 @@ async function obtenerNotificacionesUsuario(
   // OBTENER NOTIFICACIONES HABILITADAS
   // ========================================
 
+  /*
+    Las notificaciones de caducidad solamente
+    se muestran cuando:
+
+    - El producto todavía existe.
+    - El producto pertenece al usuario.
+    - El producto tiene existencias.
+    - La preferencia correspondiente
+      está habilitada.
+
+    Los registros históricos se conservan
+    en PostgreSQL.
+  */
+
   const result = await pool.query(
     `
       SELECT
@@ -533,6 +551,7 @@ async function obtenerNotificacionesUsuario(
 
       LEFT JOIN public."Products" AS p
         ON n.product_id = p.id
+        AND n.user_id = p.user_id
 
       WHERE
         n.user_id = $1
@@ -544,6 +563,9 @@ async function obtenerNotificacionesUsuario(
           OR
           (
             n.notification_type = 'expiration'
+
+            AND p.id IS NOT NULL
+            AND p.quantity > 0
 
             AND
             (

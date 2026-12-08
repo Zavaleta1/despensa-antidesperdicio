@@ -128,19 +128,21 @@ async function generarAvisosCorreoUsuario(
     return 0;
   }
 
-  const resultado = await pool.query(
-    `
-      SELECT
-        id,
-        user_id,
-        name,
-        expiration_date,
-        status
-      FROM public."Products"
-      WHERE user_id = $1
-    `,
-    [userId]
-  );
+ const resultado = await pool.query(
+  `
+    SELECT
+      id,
+      user_id,
+      name,
+      quantity,
+      expiration_date,
+      status
+    FROM public."Products"
+    WHERE user_id = $1
+      AND quantity > 0
+  `,
+  [userId]
+);
 
   const productos = resultado.rows
     .map(agregarSemaforo)
@@ -354,26 +356,28 @@ async function obtenerAvisosPendientes(
   preferencias
 ) {
   const resultado = await pool.query(
-    `
-      SELECT
-        n.id AS notification_id,
-        n.expiration_level,
-        p.id AS product_id,
-        p.name,
-        p.expiration_date,
-        p.status
-      FROM public."Notifications" AS n
-      JOIN public."Products" AS p
-        ON p.id = n.product_id
-       AND p.user_id = n.user_id
-      WHERE n.user_id = $1
-        AND n.notification_type = 'expiration'
-        AND n.email_sent = FALSE
-        AND n.email_processing_at IS NULL
-      ORDER BY n.id
-    `,
-    [userId]
-  );
+  `
+    SELECT
+      n.id AS notification_id,
+      n.expiration_level,
+      p.id AS product_id,
+      p.name,
+      p.quantity,
+      p.expiration_date,
+      p.status
+    FROM public."Notifications" AS n
+    JOIN public."Products" AS p
+      ON p.id = n.product_id
+     AND p.user_id = n.user_id
+    WHERE n.user_id = $1
+      AND n.notification_type = 'expiration'
+      AND n.email_sent = FALSE
+      AND n.email_processing_at IS NULL
+      AND p.quantity > 0
+    ORDER BY n.id
+  `,
+  [userId]
+);
 
   const productos = [];
   const notificaciones = [];

@@ -78,53 +78,52 @@ function Dashboard({
     cargarProductos();
   }, [token, onLogout]);
 
-  // ==========================================
+    // ==========================================
   // ESTADÍSTICAS
   // ==========================================
 
   const estadisticas = useMemo(() => {
+    // Productos con existencias disponibles
+    const productosActivos = productos.filter(
+      (producto) =>
+        Number(producto.quantity) > 0
+    );
+
+    // Productos sin existencias
+    const productosAgotados = productos.filter(
+      (producto) =>
+        Number(producto.quantity) <= 0
+    );
+
     const categorias = new Set(
-      productos.map(
-        (producto) =>
-          producto.category_id
+      productosActivos.map(
+        (producto) => producto.category_id
       )
     );
 
     const ubicaciones = new Set(
-      productos
-        .map(
-          (producto) =>
-            producto.location
-        )
+      productosActivos
+        .map((producto) => producto.location)
         .filter(Boolean)
     );
 
+    // Contabilizar únicamente productos disponibles
     const contarNivel = (nivel) =>
-      productos.filter(
+      productosActivos.filter(
         (producto) =>
           producto.expiration_level === nivel
       ).length;
 
-    const caducados =
-      contarNivel("caducado");
+    const caducados = contarNivel("caducado");
+    const criticos = contarNivel("critico");
+    const proximos = contarNivel("proximo");
+    const atencion = contarNivel("atencion");
+    const vigentes = contarNivel("vigente");
 
-    const criticos =
-      contarNivel("critico");
-
-    const proximos =
-      contarNivel("proximo");
-
-    const atencion =
-      contarNivel("atencion");
-
-    const vigentes =
-      contarNivel("vigente");
-
-    const agotados =
-      contarNivel("agotado");
+    const agotados = productosAgotados.length;
 
     return {
-      total: productos.length,
+      total: productosActivos.length,
       categorias: categorias.size,
       ubicaciones: ubicaciones.size,
 
@@ -135,8 +134,7 @@ function Dashboard({
       vigentes,
       agotados,
 
-      urgentes:
-        caducados + criticos,
+      urgentes: caducados + criticos,
     };
   }, [productos]);
 

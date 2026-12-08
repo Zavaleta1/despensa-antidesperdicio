@@ -438,25 +438,113 @@ function Summary({
 
   const maximoDesperdicios =
     productosMasDesperdiciados[0]?.registros || 0;
-
   // ==========================================
   // DATOS DE LAS GRÁFICAS
   // ==========================================
 
+  // ==========================================
+  // DETERMINAR EL ESTADO REAL DEL PRODUCTO
+  // ==========================================
+
+  const obtenerEstadoProducto = (producto) => {
+    const cantidad = Number(producto.quantity);
+
+    const cantidadValida =
+      producto.quantity !== null &&
+      producto.quantity !== undefined &&
+      producto.quantity !== "" &&
+      Number.isFinite(cantidad);
+
+    // Los productos sin existencias tienen
+    // prioridad sobre su fecha de caducidad.
+
+    if (
+      cantidadValida &&
+      cantidad <= 0
+    ) {
+      return "agotado";
+    }
+
+    return producto.expiration_level;
+  };
+
+  // ==========================================
+  // ESTADO ACTUAL DE LA DESPENSA
+  // ==========================================
+
   const estadosCaducidad = [
-    { nivel: "vigente", nombre: "Vigentes", color: "#16a34a" },
-    { nivel: "atencion", nombre: "En atención", color: "#eab308" },
-    { nivel: "proximo", nombre: "Próximos a caducar", color: "#f59e0b" },
-    { nivel: "critico", nombre: "Críticos", color: "#ef4444" },
-    { nivel: "caducado", nombre: "Caducados", color: "#991b1b" },
-    { nivel: "agotado", nombre: "Agotados", color: "#9ca3af" },
+    {
+      nivel: "vigente",
+      nombre: "Vigentes",
+      color: "#16a34a",
+    },
+    {
+      nivel: "atencion",
+      nombre: "En atención",
+      color: "#eab308",
+    },
+    {
+      nivel: "proximo",
+      nombre: "Próximos a caducar",
+      color: "#f59e0b",
+    },
+    {
+      nivel: "critico",
+      nombre: "Críticos",
+      color: "#ef4444",
+    },
+    {
+      nivel: "caducado",
+      nombre: "Caducados",
+      color: "#991b1b",
+    },
+    {
+      nivel: "agotado",
+      nombre: "Agotados",
+      color: "#9ca3af",
+    },
   ].map((estado) => ({
     ...estado,
-    cantidad: productos.filter((producto) => producto.expiration_level === estado.nivel).length,
+
+    cantidad: productos.filter(
+      (producto) =>
+        obtenerEstadoProducto(producto) ===
+        estado.nivel
+    ).length,
   }));
-  const sinClasificar = productos.length - estadosCaducidad.reduce((total, estado) => total + estado.cantidad, 0);
-  if (sinClasificar > 0) estadosCaducidad.push({ nivel: "otro", nombre: "Sin clasificar", color: "#64748b", cantidad: sinClasificar });
-  const maximoEstado = Math.max(1, ...estadosCaducidad.map((estado) => estado.cantidad));
+
+  // ==========================================
+  // PRODUCTOS SIN CLASIFICAR
+  // ==========================================
+
+  const sinClasificar =
+    productos.length -
+    estadosCaducidad.reduce(
+      (total, estado) =>
+        total + estado.cantidad,
+      0
+    );
+
+  if (sinClasificar > 0) {
+    estadosCaducidad.push({
+      nivel: "otro",
+      nombre: "Sin clasificar",
+      color: "#64748b",
+      cantidad: sinClasificar,
+    });
+  }
+
+  // ==========================================
+  // ESCALA DE LAS BARRAS
+  // ==========================================
+
+  const maximoEstado = Math.max(
+    1,
+    ...estadosCaducidad.map(
+      (estado) => estado.cantidad
+    )
+  );
+
   const datosGrafica = generarDatosPorPeriodo(movimientosPeriodo, periodo);
   const agrupacionGrafica = periodo === "todos" ? "mes" : periodo === "90" ? "semana" : "día";
   const descripcionGrafica = periodo === "todos"

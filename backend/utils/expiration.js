@@ -1,14 +1,43 @@
+
 // ==========================================
 // SEMÁFORO DE CADUCIDAD
 // ==========================================
 
-function calcularSemaforo(expirationDate, status) {
+function calcularSemaforo(
+    expirationDate,
+    status,
+    quantity
+) {
 
     // ==========================================
-    // AGOTADO
+    // VALIDAR CANTIDAD
     // ==========================================
 
-    if (status === "Agotado") {
+    const cantidadValida =
+        quantity !== null &&
+        quantity !== undefined &&
+        quantity !== "" &&
+        typeof quantity !== "boolean" &&
+        Number.isFinite(Number(quantity));
+
+    const cantidadAgotada =
+        cantidadValida &&
+        Number(quantity) <= 0;
+
+    const estadoAgotado =
+        String(status ?? "")
+            .trim()
+            .toLowerCase() === "agotado";
+
+    // ==========================================
+    // ⚫ AGOTADO
+    // La cantidad tiene prioridad sobre la fecha
+    // ==========================================
+
+    if (
+        cantidadAgotada ||
+        (!cantidadValida && estadoAgotado)
+    ) {
         return {
             days_remaining: null,
             expiration_status: "Agotado",
@@ -42,19 +71,8 @@ function calcularSemaforo(expirationDate, status) {
         };
     }
 
-    /*
-        IMPORTANTE:
-
-        SQL Server puede devolver:
-
-        2026-10-05T00:00:00.000Z
-
-        No debemos convertir esa fecha a la zona
-        horaria local porque podría convertirse
-        en 04/10/2026.
-
-        Por eso extraemos año, mes y día usando UTC.
-    */
+    // Extraer año, mes y día en UTC para evitar
+    // desplazamientos en la fecha de caducidad.
 
     const fechaCaducidadUTC = Date.UTC(
         fecha.getUTCFullYear(),
@@ -158,7 +176,8 @@ function agregarSemaforo(producto) {
 
     const semaforo = calcularSemaforo(
         producto.expiration_date,
-        producto.status
+        producto.status,
+        producto.quantity
     );
 
     return {
