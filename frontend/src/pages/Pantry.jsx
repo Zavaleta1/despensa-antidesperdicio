@@ -5,6 +5,7 @@ import AppLayout from "../components/layout/AppLayout";
 import ProductCard from "../components/ProductCard";
 import ProductForm from "../components/ProductForm";
 import MovementModal from "../components/MovementModal";
+import FeedbackModal from "../components/FeedbackModal";
 
 import {
   obtenerProductos,
@@ -34,6 +35,7 @@ function Pantry({
   // ESTADOS
   // ==========================================
 
+  const [feedback, setFeedback] = useState(null);
   const [productos, setProductos] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -208,49 +210,24 @@ const [mensajeMovimiento, setMensajeMovimiento] =
   // ==========================================
 
   const guardarProducto = async (producto) => {
+    const editando = Boolean(productoEditando);
     try {
-      if (productoEditando) {
-        await actualizarProducto(
-          productoEditando.id,
-          producto,
-          token
-        );
-
-        await sincronizarDespensa();
-        cerrarFormulario();
-
-        alert(
-          "✅ Producto actualizado correctamente"
-        );
-
-        return;
-      }
-
-      await crearProducto(producto, token);
-      await sincronizarDespensa();
-      cerrarFormulario();
-
-      alert(
-        "✅ Producto agregado correctamente"
-      );
+      if (editando) await actualizarProducto(productoEditando.id, producto, token);
+      else await crearProducto(producto, token);
     } catch (error) {
-      console.error(
-        "Error al guardar producto:",
-        error
-      );
-
-      if (error.status === 401) {
-        onLogout();
-        return;
-      }
-
-      alert(
-        "❌ No se pudo guardar el producto: " +
-        error.message
-      );
-
+      if (error.status === 401) { onLogout(); return; }
+      setFeedback({ titulo: "No se pudo guardar", mensaje: error.message || "Intenta nuevamente.", tipo: "error" });
       throw error;
     }
+    cerrarFormulario();
+    let aviso = "";
+    try { await sincronizarDespensa(); }
+    catch (error) {
+      if (error.status === 401) { onLogout(); return; }
+      aviso = "El producto se guardó, pero no se pudo actualizar la vista o los avisos. Recarga la página antes de continuar.";
+      setError(aviso);
+    }
+    setFeedback({ titulo: editando ? "¡Producto actualizado!" : "¡Producto agregado!", mensaje: "El producto se guardó correctamente en tu despensa.", producto, aviso, permitirOtro: !editando && !aviso });
   };
 
   // ==========================================
@@ -1218,6 +1195,10 @@ const confirmarMovimiento = async (cantidad) => {
         </div>
       )}
 
+      {feedback && <FeedbackModal {...feedback}
+        onCerrar={() => setFeedback(null)}
+        onOtro={feedback.permitirOtro ? () => { setFeedback(null); abrirFormularioNuevo(); } : undefined}
+      />}
     </AppLayout>
   );
 }

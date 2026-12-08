@@ -2983,10 +2983,13 @@ button.topbar-user:focus-visible,
 .notification-panel {
   width: 440px;
   max-height: min(650px, calc(100dvh - 140px));
-  overflow-y: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .notification-panel-header {
+  flex-shrink: 0;
   min-height: 85px;
   flex-wrap: wrap;
 }
@@ -3006,7 +3009,13 @@ button.topbar-user:focus-visible,
 }
 
 .notification-panel-content {
-  max-height: 420px;
+  max-height: none;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px;
+  background: #f5f8f5;
 }
 
 .notification-item {
@@ -3061,6 +3070,25 @@ button.topbar-user:focus-visible,
   font-size: 13px;
   color: #526459;
 }
+
+
+.notification-filters { display: flex; gap: 8px; padding: 8px 12px; flex-shrink: 0; border-bottom: 1px solid #e2e9e4; }
+.notification-filters button { flex: 1; min-width: 0; min-height: 44px; border: 1px solid #d8e5dc; border-radius: 10px; background: white; color: #365344; font: inherit; font-size: 14px; cursor: pointer; }
+.notification-filters button[aria-pressed="true"] { background: #e5f2e9; border-color: #9fc8ad; color: #205f3d; font-weight: 700; }
+.notification-panel .notification-item { margin-bottom: 8px; border: 1px solid #e0e9e2; border-radius: 12px; background: white; }
+.notification-panel .notification-item.unread { background: #f0f8f2; border-color: #c7dfce; }
+.notification-panel .notification-item:hover { border-color: #80b592; }
+.notification-panel .notification-item:last-child { margin-bottom: 0; }
+.notification-panel .notification-level { font-weight: 800; font-size: 23px; }
+.notification-item-content .notification-status { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+.notification-panel .level-caducado, .notification-panel .level-critico { background: #fde9e9; color: #a62632; }
+.notification-panel .level-proximo { background: #fff0df; color: #99470c; }
+.notification-panel .level-atencion { background: #fff5d3; color: #785900; }
+.notification-panel .level-vigente { background: #e2f3e7; color: #21623b; }
+.notification-panel-footer { flex-shrink: 0; }
+.notification-read-all-button { width: 100%; min-height: 44px; padding: 10px; border: 0; border-radius: 10px; background: #246c45; color: white; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.notification-read-all-button:hover { background: #174a35; }
+.notification-panel button:focus-visible { outline: 3px solid #28744d; outline-offset: -3px; }
 
 /* =========================================================
    MENÚ DEL PERFIL
@@ -3321,11 +3349,8 @@ button.topbar-user:focus-visible,
 }
 
 /* Contenido de notificaciones */
-
-.notification-panel-content {
-  max-height: none;
-  overflow: visible;
-}
+.app-layout .notification-panel { overflow: hidden; }
+.notification-panel-content { max-height: none; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 
 .notification-panel-header {
   padding: 16px;

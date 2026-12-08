@@ -1,0 +1,12 @@
+.feedback-dialog { box-sizing: border-box; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; margin: auto; padding: 24px; border: 1px solid #dce8df; border-radius: 22px; background: white; color: #203129; text-align: center; box-shadow: 0 20px 70px #123c2c33; }
+.feedback-dialog::backdrop { background: #142b20a6; }
+.feedback-symbol { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 16px; border-radius: 50%; background: #e5f5e9; color: #246c45; font-size: 38px; font-weight: 700; }
+.feedback-symbol.error { background: #fde9e9; color: #a62632; }
+.feedback-dialog h2 { font-size: 24px; margin: 0 0 12px; }
+.feedback-dialog p { font-size: 16px; line-height: 1.5; color: #526459; margin: 0 0 16px; overflow-wrap: anywhere; }
+.feedback-product { display: grid; gap: 8px; text-align: left; background: #f0f7f2; padding: 16px; border-radius: 12px; margin-bottom: 16px; overflow-wrap: anywhere; font-size: 16px; }
+.feedback-dialog .feedback-warning { background: #fff5d3; color: #785900; padding: 12px; border-radius: 10px; }
+.feedback-dialog button { display: block; width: 100%; min-height: 48px; padding: 12px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+.feedback-primary { background: #246c45; color: white; border: 1px solid #246c45; }
+.feedback-secondary { margin-top: 10px; background: white; color: #246c45; border: 1px solid #a7c8b1; }
+.feedback-dialog button:focus-visible { outline: 3px solid #34885b; outline-offset: 3px; }

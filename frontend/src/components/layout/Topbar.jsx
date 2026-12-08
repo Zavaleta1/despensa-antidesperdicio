@@ -44,6 +44,8 @@ function Topbar({
   // REFERENCIAS
   // ==========================================
 
+  const [soloNoLeidas, setSoloNoLeidas] = useState(false);
+
   const notificacionesRef =
     useRef(null);
 
@@ -273,26 +275,12 @@ function Topbar({
   // INDICADOR DEL SEMÁFORO
   // ==========================================
 
-  const obtenerIndicador = (nivel) => {
-    switch (nivel) {
-      case "caducado":
-      case "critico":
-        return "🔴";
-
-      case "proximo":
-        return "🟠";
-
-      case "atencion":
-        return "🟡";
-
-      case "vigente":
-        return "🟢";
-
-      default:
-        return "🔔";
-    }
+  const niveles = {
+    caducado: ["Caducado", "!"], critico: ["Crítico", "!"],
+    proximo: ["Próximo", "◷"], atencion: ["Atención", "◷"],
+    vigente: ["Vigente", "✓"],
   };
-
+  const visibles = notificacionesOrdenadas.filter(n => !soloNoLeidas || !n.is_read);
 
   // ==========================================
   // INTERFAZ
@@ -407,6 +395,10 @@ function Topbar({
                 CONTENIDO
             ================================ */}
 
+            <div className="notification-filters" role="group" aria-label="Filtrar avisos">
+              <button type="button" aria-pressed={!soloNoLeidas} onClick={() => setSoloNoLeidas(false)}>Todas ({notificaciones.length})</button>
+              <button type="button" aria-pressed={soloNoLeidas} onClick={() => setSoloNoLeidas(true)}>No leídas ({notificacionesNoLeidas})</button>
+            </div>
             <div className="notification-panel-content">
 
               {/* CARGANDO */}
@@ -432,8 +424,7 @@ function Topbar({
               {/* VACÍO */}
 
               {!cargandoNotificaciones &&
-                notificacionesOrdenadas
-                  .length === 0 && (
+                visibles.length === 0 && (
                   <div className="notification-empty">
                     <div className="notification-empty-icon">
                       <svg
@@ -450,8 +441,7 @@ function Topbar({
                     </strong>
 
                     <p>
-                      No tienes avisos de
-                      caducidad pendientes.
+                      {soloNoLeidas ? "No tienes avisos sin leer." : "No tienes avisos de caducidad pendientes."}
                     </p>
                   </div>
                 )}
@@ -460,7 +450,7 @@ function Topbar({
               {/* NOTIFICACIONES */}
 
               {!cargandoNotificaciones &&
-                notificacionesOrdenadas.map(
+                visibles.map(
                   (notificacion) => (
                     <button
                       key={
@@ -478,10 +468,8 @@ function Topbar({
                         )
                       }
                     >
-                      <span className="notification-level">
-                        {obtenerIndicador(
-                          notificacion.expiration_level
-                        )}
+                      <span className={`notification-level level-${notificacion.expiration_level}`} aria-hidden="true">
+                        {niveles[notificacion.expiration_level]?.[1] || "•"}
                       </span>
 
                       <span className="notification-item-content">
@@ -497,6 +485,9 @@ function Topbar({
                           }
                         </span>
 
+                        <span className={`notification-status level-${notificacion.expiration_level}`}>
+                          {niveles[notificacion.expiration_level]?.[0] || "Aviso"}
+                        </span>
                         <small>
                           {formatearFechaNotificacion(
                             notificacion.created_at
