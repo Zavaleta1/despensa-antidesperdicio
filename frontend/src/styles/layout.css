@@ -3183,10 +3183,12 @@ button.topbar-user:focus-visible,
     overflow-wrap: anywhere;
   }
 
-  .topbar-actions {
-    gap: 8px;
-    flex-shrink: 0;
-  }
+ .app-layout .topbar-actions {
+  position: static;
+  gap: 8px;
+  flex-shrink: 0;
+  overflow: visible;
+}
 
   .notification-button,
   .user-avatar {
@@ -3283,24 +3285,93 @@ button.topbar-user:focus-visible,
     color: #984747;
   }
 
-  .app-layout .topbar-dropdown-wrapper {
-    position: static;
-  }
+ /* =========================================================
+   MENÚS DESPLEGABLES EN CELULARES
+========================================================= */
 
-  .notification-panel,
-  .profile-menu {
-    top: calc(100% + 8px);
-    right: 12px;
-    left: 12px;
-    width: auto;
-    position: absolute;
-    max-height: calc(100dvh - 195px);
-    overflow-y: auto;
-  }
+.app-layout .topbar-dropdown-wrapper {
+  position: static;
+  overflow: visible;
+}
 
-  .notification-panel-content {
-    max-height: calc(100dvh - 340px);
-  }
+.app-layout .notification-panel,
+.app-layout .profile-menu {
+  position: absolute;
+
+  top: calc(100% + 8px);
+  right: 12px;
+  left: 12px;
+
+  width: auto;
+  min-width: 0;
+  max-width: none;
+
+  max-height: calc(
+    100dvh - 210px - env(safe-area-inset-bottom, 0px)
+  );
+
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  border-radius: 18px;
+}
+
+/* Contenido de notificaciones */
+
+.notification-panel-content {
+  max-height: none;
+  overflow: visible;
+}
+
+.notification-panel-header {
+  padding: 16px;
+  gap: 10px;
+}
+
+.notification-item {
+  min-width: 0;
+  padding: 15px 14px;
+  gap: 10px;
+}
+
+.notification-item-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notification-item-content strong,
+.notification-item-content > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Información del usuario */
+
+.profile-menu-header {
+  padding: 16px;
+  gap: 12px;
+}
+
+.profile-menu-header strong,
+.profile-menu-header span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.profile-menu-item {
+  min-width: 0;
+  min-height: 68px;
+}
+
+.profile-menu-item strong,
+.profile-menu-item small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 }
 
 /* =========================================================
